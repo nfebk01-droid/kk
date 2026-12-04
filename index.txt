@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ใบสมัครผู้เรียนหลักสูตร 67</title>
+    <link href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    
+    <script>
+        window.onerror = function(msg, url, line) {
+            const err = document.createElement('div');
+            err.style.cssText = "position:fixed; top:0; left:0; width:100%; background:#dc2626; color:white; z-index:99999; padding:15px; font-weight:bold; text-align:center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);";
+            err.innerHTML = `❌ ระบบพบข้อผิดพลาด JavaScript (บรรทัดที่ ${line})<br><span style="font-size:12px; font-weight:normal;">${msg}</span><br><span style="font-size:12px; font-weight:normal;">กรุณากดรีเฟรชหน้าเว็บอีกครั้ง</span>`;
+            document.body.appendChild(err);
+        };
+    </script>
+    
+    <style>
+        body, input, select, textarea, button { font-family: 'K2D', sans-serif !important; }
+        body { background-color: #f3f4f6; }
+        .header-bg { background-color: #1e3a8a; }
+        .sidebar-bg { background-color: #1e3a8a; }
+        .gold-line { height: 4px; background: linear-gradient(90deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); }
+        .required::after { content: " *"; color: red; }
+        .sig-canvas { border: 1px solid #cbd5e1; border-radius: 0.5rem; width: 100%; height: 150px; background-color: #ffffff; cursor: crosshair; }
+        
+        /* ตัดพื้นหลังสีขาวของรูปลายเซ็นให้โปร่งใสทะลุเห็นเส้นประและกระดาษสี */
+        #pr_app_sig_img, #pr_reg_sig_img {
+            mix-blend-mode: multiply !important;
+            background-color: transparent !important;
+            max-height: 42px !important;
+            object-fit: contain;
+        }
+        
+        @media print {
+            html, body {
+                width: 210mm;
+                height: 297mm;
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                overflow: hidden !important;
+            }
+            #navbar, #topbar, #formTab, #dashboardTab, .no-print { display: none !important; }
+            #printArea { 
+                display: block !important; 
+                margin: 0 !important; 
+                padding: 12mm 10mm 3mm 15mm !important; 
+                box-shadow: none !important; 
+                width: 210mm !important;
+                height: 297mm !important;
+                max-height: 297mm !important;
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                overflow: hidden !important;
+                font-size: 9.5pt !important;
+                line-height: 1.05 !important;
+                font-family: 'K2D', sans-serif !important;
+            }
+            .pf-section { font-size: 10pt !important; margin-top: 1px !important; margin-bottom: 1px !important; padding: 1px 6px !important; background-color: #e2e8f0 !important; }
+            .pf-header { margin-bottom: 2px !important; text-align: center !important; position: relative !important; }
+            .pf-title { font-size: 12pt !important; margin-bottom: 0px !important; font-weight: bold; }
+            .pf-subtitle { font-size: 9pt !important; margin-bottom: 0px !important; font-weight: bold; }
+            .pf-sub2 { font-size: 8pt !important; }
+            .pf-line { margin: 1px 0 !important; border-bottom: 1px solid #000 !important; }
+            .pf-line-dash { margin: 1px 0 !important; border-bottom: 1px dashed #000 !important; }
+            .pf-row { margin-bottom: 0px !important; display: flex !important; align-items: baseline !important; }
+            .pf-val { font-size: 9.5pt !important; border-bottom: 1px dotted #000 !important; text-align: left; padding-left: 5px; font-family: 'K2D', sans-serif !important;}
+            .pf-box { width: 9pt !important; height: 9pt !important; min-width: 9pt !important; min-height: 9pt !important; top: 1px !important; border: 1px solid #000 !important; display: inline-flex !important; justify-content: center !important; align-items: center !important; }
+            .pf-box.checked::after { content: "✓" !important; position: static !important; font-size: 9pt !important; line-height: 1 !important; color: #1e3a8a !important; font-weight: bold !important; }
+            .pf-doc-row { margin-bottom: -2px !important; display: flex !important; align-items: flex-start !important; line-height: 1.02 !important;}
+            .avoid-photo { margin-right: 2.8cm !important; text-align: left !important; }
+            
+            #pr_photo_box { width: 2.3cm !important; height: 3cm !important; top: -5px !important;}
+            @page { size: A4; margin: 0; }
+        }
+        
+        .a4-print-area {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            padding: 8mm 10mm 6mm 20mm;
+            background: white;
+            font-size: 10pt;
+            color: #000;
+            line-height: 1.15;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            font-family: 'K2D', sans-serif;
+        }
+        
+        .pf-header { text-align: center; font-weight: bold; margin-bottom: 2px; position: relative; }
+        .pf-title { font-size: 13pt; margin-bottom: 0px; }
+        .pf-subtitle { font-size: 9.5pt; margin-bottom: 0px; }
+        .pf-sub2 { font-size: 8.5pt; font-weight: normal; }
+        .pf-line { border-bottom: 1px solid #000; margin: 1.5px 0; }
+        .pf-line-dash { border-bottom: 1px dashed #000; margin: 2px 0; }
+        
+        .pf-section { font-weight: bold; font-size: 10.5pt; margin-top: 2px; margin-bottom: 1px; background-color: #e2e8f0; padding: 1px 6px; border-radius: 2px; }
+        .pf-row { display: flex; flex-wrap: wrap; margin-bottom: 0px; align-items: baseline; }
+        .pf-item { display: inline-flex; align-items: baseline; margin-right: 6px; flex-grow: 1; }
+        .pf-label { margin-right: 3px; white-space: nowrap; }
+        .pf-val { border-bottom: 1px dotted #000; color: #1e3a8a; flex-grow: 1; text-align: left; padding: 0 5px; display: inline-block; font-family: 'K2D', sans-serif; font-size: 10pt;}
+        
+        .pf-box { width: 10pt; height: 10pt; min-width: 10pt; min-height: 10pt; border: 1px solid #000; display: inline-flex; justify-content: center; align-items: center; margin-right: 4px; flex-shrink: 0; position: relative; top: 1px; }
+        .pf-box.checked::after { content: "✓"; color: #1e3a8a; font-size: 10pt; font-weight: bold; line-height: 1; }
+        .pf-doc-row { display: flex; align-items: flex-start; margin-bottom: 0px; line-height: 1.1;}
+        .avoid-photo { margin-right: 2.8cm !important; text-align: left !important; }
+    </style>
+</head>
+
+<body class="flex flex-col h-screen overflow-hidden bg-gray-100">
+    
+    <header id="topbar" class="header-bg text-white shadow-md z-10 flex-shrink-0 relative w-full">
+        <div class="px-6 py-4 flex justify-between items-start md:items-center flex-col md:flex-row">
+            <div class="flex items-center flex-1">
+                <img src="https://s.imgz.io/2026/12/04/_05d4785c5e9022acf.png" alt="Logo" class="w-[80px] h-auto mr-4 filter drop-shadow-md">
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold leading-tight drop-shadow-sm">ขึ้นทะเบียนผู้เรียน</h1>
+                    <p class="text-sm md:text-base text-blue-100">หลักสูตรส่งเสริมการเรียนรู้เพื่อคุณวุฒิตามระดับการศึกษาขั้นพื้นฐาน พุทธศักราช 2567</p>
+                    <p class="text-sm text-yellow-300 mt-1 font-medium">ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอพิสัย | สำนักงานส่งเสริมการเรียนรู้ประจำจังหวัดบึงกาฬ</p>
+                </div>
+            </div>
+            <div class="mt-3 md:mt-0 text-right border border-blue-400 rounded-lg py-1.5 px-4 bg-blue-800/40 shadow-inner">
+                <div id="currentDate" class="text-sm font-medium text-white">กำลังโหลดเวลา...</div>
+                <div id="currentTime" class="text-lg font-bold text-yellow-400"></div>
+            </div>
+        </div>
+        <div class="gold-line absolute bottom-0 w-full"></div>
+    </header>
+
+    <div id="navbar" class="sidebar-bg text-white w-full flex-shrink-0 z-20 shadow-md">
+        <nav class="px-4 md:px-6 py-2 flex flex-col md:flex-row md:justify-between md:items-center gap-3 overflow-x-auto">
+            <div class="flex flex-row gap-2">
+                <button id="btnDashboardTab" onclick="switchTab('dashboardTab')" class="px-4 py-2 rounded-lg hover:bg-blue-800 transition bg-blue-800 font-semibold flex items-center shadow-inner whitespace-nowrap">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    แดชบอร์ด (ข้อมูล)
+                </button>
+                <button id="btnFormTab" onclick="switchTab('formTab')" class="px-4 py-2 rounded-lg hover:bg-blue-800 transition flex items-center whitespace-nowrap">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    บันทึกข้อมูล (ฟอร์ม)
+                </button>
+            </div>
+            
+            <div class="flex flex-row items-center gap-2">
+                <div id="loginArea">
+                    <div class="flex flex-row gap-2 items-center">
+                        <span class="text-xs text-blue-300 hidden md:inline uppercase font-semibold">สำหรับเจ้าหน้าที่:</span>
+                        <input type="password" id="adminPassword" placeholder="รหัสผ่าน Admin" class="w-32 md:w-40 px-3 py-1.5 text-gray-800 rounded text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <button onclick="loginAdmin()" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-bold py-1.5 px-3 rounded text-sm transition shadow-sm whitespace-nowrap">เข้าสู่ระบบ</button>
+                    </div>
+                </div>
+                <div id="adminArea" class="hidden">
+                    <div class="flex flex-row gap-2 items-center">
+                        <div class="bg-green-500/20 text-green-300 text-sm px-3 py-1.5 rounded flex items-center border border-green-500/30 whitespace-nowrap">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            สิทธิ์เจ้าหน้าที่
+                        </div>
+                        <button onclick="logoutAdmin()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-1.5 px-3 rounded text-sm transition shadow-sm whitespace-nowrap">ออกจากระบบ</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main class="flex-1 overflow-y-auto p-4 md:p-6 relative bg-gray-100">
+        <!-- หน้าแดชบอร์ด -->
+        <div id="dashboardTab" class="max-w-6xl mx-auto block">
+            <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+                <div class="p-6 border-b border-gray-200 bg-gray-50 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <h2 class="text-xl font-bold text-gray-800 flex items-center min-w-max">
+                        <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        ข้อมูลผู้สมัคร
+                    </h2>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto flex-wrap">
+                        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="ค้นหา ชื่อ-สกุล..." class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none shadow-sm text-sm">
+                        <select id="levelFilter" onchange="filterTable()" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none shadow-sm text-sm">
+                            <option value="">ทุกระดับชั้น</option>
+                            <option value="ประถมศึกษา">ประถมศึกษา</option>
+                            <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
+                            <option value="มัธยมศึกษาตอนปลาย">มัธยมศึกษาตอนปลาย</option>
+                        </select>
+
+                        <!-- ตัวกรองเพศที่เพิ่มใหม่ -->
+                        <select id="genderFilter" onchange="filterTable()" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none shadow-sm text-sm min-w-max">
+                            <option value="">ทุกเพศ</option>
+                            <option value="ชาย">ชาย</option>
+                            <option value="หญิง">หญิง</option>
+                        </select>
+
+                        <select id="centerFilter" onchange="filterTable()" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none shadow-sm text-sm min-w-max">
+                            <option value="">ทุก ศกร.ตำบล</option>
+                            <option value="โซ่">โซ่</option>
+                            <option value="คำแก้ว">คำแก้ว</option>
+                            <option value="เหล่าทอง">เหล่าทอง</option>
+                             <option value="หนองพันทา">หนองพันทา</option>
+                            <option value="บัวตูม">บัวตูม</option>ู
+                            <option value="ถ้ำเจริญ">ถ้ำเจริญ</option>
+                            <option value="ศรีชมภู">ศรีชมภู</option>
+                            <option value="ศูนย์การเรียนรู้ชุมชนบ้านศรีอุบล">ศูนย์การเรียนรู้ชุมชนบ้านศรีอุบล</option>
+                            <option value="ศูนย์การเรียนรู้ชุมชนบ้านสามแยกศรีชมภู">ศูนย์การเรียนรู้ชุมชนบ้านสามแยกศรีชมภู</option>
+                            <option value="ศูนย์การเรียนรู้ชุมชนบ้านโคกงาม">ศูนย์การเรียนรู้ชุมชนบ้านโคกงาม</option>
+                        </select>
+
+                        <input type="date" id="dateFilter" onchange="filterTable()" class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none shadow-sm text-sm bg-white text-gray-700 cursor-pointer" title="กรองตามวันที่สมัคร">
+
+                        <button type="button" onclick="fetchData()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition shadow-sm flex items-center justify-center text-sm font-medium">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            รีเฟรช
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="px-6 pt-6 pb-2 bg-white border-b border-gray-200">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                        <div class="bg-gradient-to-r from-blue-700 to-blue-900 p-4 rounded-lg shadow-sm border border-blue-800 text-white">
+                            <div class="text-xs text-blue-200 font-bold uppercase tracking-wider">ผู้สมัครทั้งหมด</div>
+                            <div class="text-3xl font-bold mt-1" id="countTotal">0</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 border-l-4 border-l-green-500">
+                            <div class="text-xs text-gray-500 font-bold uppercase tracking-wider">ประถมศึกษา</div>
+                            <div class="text-2xl font-bold text-gray-800 mt-1" id="countL1">0</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 border-l-4 border-l-yellow-500">
+                            <div class="text-xs text-gray-500 font-bold uppercase tracking-wider">ม.ต้น</div>
+                            <div class="text-2xl font-bold text-gray-800 mt-1" id="countL2">0</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 border-l-4 border-l-red-500">
+                            <div class="text-xs text-gray-500 font-bold uppercase tracking-wider">ม.ปลาย</div>
+                            <div class="text-2xl font-bold text-gray-800 mt-1" id="countL3">0</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศกร. โซ่</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC1">0</div>
+                        </div>
+                        <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศกร. คำแก้ว</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC2">0</div>
+                        </div>
+                        <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศกร. เหล่าทอง</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC3">0</div>
+                        </div>
+                        
+                        <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศกร. หนองพันทา</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC3">0</div>
+                        </div>
+                        <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศกร. ถ้ำเจริญ</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC3">0</div>
+                        </div>
+                      <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศกร. ศรีชมภู</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC3">0</div>
+                        </div>
+                        <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศูนย์การเรียนรู้ชุมชนบ้านศรีอุบล</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC3">0</div>
+                        </div>
+                      <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศูนย์การเรียนรู้ชุมชนบ้านสามแยกศรีชมภู</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC3">0</div>
+                        </div>
+                      <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศูนย์การเรียนรู้ชุมชนบ้านโคกงาม</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC3">0</div>
+                        </div>
+                        <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 flex justify-between items-center">
+                            <div class="text-sm text-indigo-800 font-bold">ศกร. บัวตูม</div>
+                            <div class="text-xl font-bold text-indigo-900 bg-white px-3 py-1 rounded shadow-sm" id="countC3">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-blue-900 text-white">
+                            <tr>
+                                <th class="px-4 py-4 text-center text-xs font-medium uppercase tracking-wider w-20">ภาพ</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">ชื่อ-สกุล</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">ระดับ</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">ศกร.ตำบล</th>
+                                <th class="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">วันที่สมัคร</th>
+                                <th class="px-6 py-4 text-center text-xs font-medium uppercase tracking-wider">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody" class="bg-white divide-y divide-gray-200 text-sm">
+                            <tr><td colspan="6" class="text-center py-10 text-gray-500">รอการโหลดข้อมูล...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bg-gray-50 px-6 py-3 border-t border-gray-200 flex items-center justify-between">
+                    <div class="text-sm text-gray-700">
+                        แสดง <span id="pageInfo" class="font-medium">0-0</span> จาก <span id="totalItems" class="font-medium">0</span> รายการ
+                    </div>
+                    <div class="flex space-x-2">
+                        <button type="button" onclick="prevPage()" id="btnPrev" class="px-3 py-1 border rounded bg-white text-gray-600 hover:bg-gray-100 disabled:opacity-50 transition">ก่อนหน้า</button>
+                        <button type="button" onclick="nextPage()" id="btnNext" class="px-3 py-1 border rounded bg-white text-gray-600 hover:bg-gray-100 disabled:opacity-50 transition">ถัดไป</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- หน้าฟอร์ม (Form Tab) -->
+        <div id="formTab" class="max-w-4xl mx-auto hidden pb-10">
+            <form id="regisForm" onsubmit="submitForm(event)" class="bg-white shadow-xl rounded-xl border border-gray-200 overflow-hidden">
+                <input type="hidden" id="editId" name="editId">
+                <input type="hidden" id="existingImageUrl" name="existingImageUrl">
+                <input type="hidden" id="existingAppSigUrl" name="existingAppSigUrl">
+                <input type="hidden" id="existingRegSigUrl" name="existingRegSigUrl">
+                
+                <div class="bg-blue-900 text-white px-6 py-4 border-b border-blue-800 flex justify-between items-center">
+                    <div>
+                        <h2 id="formTitle" class="text-xl font-bold">แบบฟอร์มขึ้นทะเบียนผู้เรียน</h2>
+                        <p class="text-sm text-blue-200">กรุณากรอกข้อมูลให้ครบถ้วนในช่องที่มีเครื่องหมาย <span class="text-red-400">*</span></p>
+                    </div>
+                    <button type="button" id="btnCancelEdit" onclick="cancelEditMode()" class="hidden bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-sm font-bold shadow transition flex items-center">
+                        ❌ ยกเลิกการแก้ไข
+                    </button>
+                </div>
+                
+                <div class="p-6 space-y-8">
+                    <!-- ส่วนที่ 1 -->
+                    <section class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-lg font-bold text-blue-800 border-b-2 border-yellow-400 pb-2 mb-4 inline-block">ส่วนที่ 1 ข้อมูลส่วนตัว</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">ระดับการศึกษาที่สมัคร</label>
+                                <select name="level" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-50 border p-2 bg-white">
+                                    <option value="">-- เลือก --</option>
+                                    <option value="ประถมศึกษา">ประถมศึกษา</option>
+                                    <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
+                                    <option value="มัธยมศึกษาตอนปลาย">มัธยมศึกษาตอนปลาย</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">ศกร.ระดับตำบล</label>
+                                <select name="learningCenter" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                    <option value="">-- เลือก --</option>
+                                    <option value="โซ่">โซ่</option>
+                                    <option value="คำแก้ว">คำแก้ว</option>
+                                    <option value="เหล่าทอง">เหล่าทอง</option>
+                                    <option value="หนองพันทา">หนองพันทา</option>
+                                    <option value="ถ้ำเจริญ">ถ้ำเจริญ</option>
+                                    <option value="ศรีชมภู">ศรีชมภู</option>
+                                    <option value="บัวตูม">บัวตูม</option>
+                                    <option value="ศูนย์การเรียนรู้ชุมชนบ้านศรีอุบล">ศูนย์การเรียนรู้ชุมชนบ้านศรีอุบล</option>
+                                    <option value="ศูนย์การเรียนรู้ชุมชนบ้านสามแยกศรีชมภู">ศูนย์การเรียนรู้ชุมชนบ้านสามแยกศรีชมภู</option>
+                                    <option value="ศูนย์การเรียนรู้ชุมชนบ้านโคกงาม">ศูนย์การเรียนรู้ชุมชนบ้านโคกงาม</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">การเทียบโอน</label>
+                                <select name="transferStatus" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                    <option value="">-- เลือก --</option>
+                                    <option value="เทียบโอน">เทียบโอน</option>
+                                    <option value="ไม่เทียบโอน">ไม่เทียบโอน</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">เลขประจำตัวประชาชน</label>
+                                <input type="text" name="idCard" required pattern="\d{13}" maxlength="13" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">เพศ</label>
+                                <select name="gender" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                    <option value="">-- เลือก --</option>
+                                    <option value="ชาย">ชาย</option>
+                                    <option value="หญิง">หญิง</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">คำนำหน้า</label>
+                                <select name="prefix" id="prefixSelect" onchange="handleDynamicSelect('prefixSelect', 'prefixContainer')" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                    <option value="">-- เลือก --</option>
+                                    <option value="นาย">นาย</option>
+                                    <option value="นาง">นาง</option>
+                                    <option value="นางสาว">นางสาว</option>
+                                    <option value="เด็กหญิง">เด็กหญิง</option>
+                                    <option value="เด็กชาย">เด็กชาย</option>
+                                    <option value="อื่น ๆ (ระบุ)">อื่น ๆ (ระบุ)</option>
+                                </select>
+                                <div id="prefixContainer" class="mt-2 hidden"></div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 required">ชื่อ</label>
+                                        <input type="text" name="firstName" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 required">นามสกุล</label>
+                                        <input type="text" name="lastName" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">ศาสนา</label>
+                                <select name="religion" id="religionSelect" onchange="handleDynamicSelect('religionSelect', 'religionContainer')" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                    <option value="">-- เลือก --</option>
+                                    <option value="พุทธ">พุทธ</option>
+                                    <option value="คริสต์">คริสต์</option>
+                                    <option value="อิสลาม">อิสลาม</option>
+                                    <option value="อื่น ๆ (ระบุ)">อื่น ๆ (ระบุ)</option>
+                                </select>
+                                <div id="religionContainer" class="mt-2 hidden"></div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">สัญชาติ</label>
+                                <select name="nationality" id="nationalitySelect" onchange="handleDynamicSelect('nationalitySelect', 'nationalityContainer')" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                    <option value="">-- เลือก --</option>
+                                    <option value="ไทย">ไทย</option>
+                                    <option value="อื่น ๆ (ระบุ)">อื่น ๆ (ระบุ)</option>
+                                </select>
+                                <div id="nationalityContainer" class="mt-2 hidden"></div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">อาชีพ</label>
+                                <input type="text" name="occupation" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 required">ความพิการ</label>
+                            <select name="disability" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                <option value="">-- เลือก --</option>
+                                <option value="ไม่พิการ">ไม่พิการ</option>
+                                <option value="ความพิการซ้ำซ้อน">ความพิการซ้ำซ้อน</option>
+                                <option value="ความพิการทางออทิสติก">ความพิการทางออทิสติก</option>
+                                <option value="ความพิการทางพฤติกรรมและอารมณ์">ความพิการทางพฤติกรรมและอารมณ์</option>
+                                <option value="ความพิการทางการพูด/ภาษา">ความพิการทางการพูด/ภาษา</option>
+                                <option value="ความพิการทางการเรียนรู้">ความพิการทางการเรียนรู้</option>
+                                <option value="ความพิการร่างกาย/สุขภาพ">ความพิการร่างกาย/สุขภาพ</option>
+                                <option value="ความพิการทางสติปัญญา">ความพิการทางสติปัญญา</option>
+                                <option value="ความพิการทางการได้ยิน">ความพิการทางการได้ยิน</option>
+                                <option value="ความพิการทางการมองเห็น">ความพิการทางการมองเห็น</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 required">วันเกิด (พ.ศ.)</label>
+                                <div class="flex space-x-2 mt-1">
+                                    <select id="dobDay" onchange="calculateAge()" required class="block w-1/3 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                        <option value="">วัน</option>
+                                        <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option>
+                                    </select>
+                                    <select id="dobMonth" onchange="calculateAge()" required class="block w-1/3 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                        <option value="">เดือน</option>
+                                        <option value="0">ม.ค.</option><option value="1">ก.พ.</option><option value="2">มี.ค.</option><option value="3">เม.ย.</option><option value="4">พ.ค.</option><option value="5">มิ.ย.</option><option value="6">ก.ค.</option><option value="7">ส.ค.</option><option value="8">ก.ย.</option><option value="9">ต.ค.</option><option value="10">พ.ย.</option><option value="11">ธ.ค.</option>
+                                    </select>
+                                    <input type="number" id="dobYear" oninput="calculateAge()" placeholder="พ.ศ." required min="2400" max="2600" class="block w-1/3 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 text-center">
+                                </div>
+                                <input type="hidden" name="dob" id="dobHidden">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">อายุ (ปี)</label>
+                                <input type="text" name="age" id="ageInput" readonly class="mt-1 block w-full rounded-md border-gray-300 bg-gray-100 shadow-sm p-2 text-center text-blue-800 font-bold">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 required">ความด้อยโอกาส</label>
+                            <select name="disadvantaged" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                <option value="">-- เลือก --</option>
+                                <option value="ไม่ด้อยโอกาส">ไม่ด้อยโอกาส</option>
+                                <option value="เด็กมีปัญหาเกี่ยวกับยาเสพติด">เด็กมีปัญหาเกี่ยวกับยาเสพติด</option>
+                                <option value="เด็กยากจน">เด็กยากจน</option>
+                                <option value="เด็กที่ถูกทำร้ายทารุณ">เด็กที่ถูกทำร้ายทารุณ</option>
+                                <option value="ชนกลุ่มน้อย">ชนกลุ่มน้อย</option>
+                                <option value="ผลกระทบจากเอดส์">ผลกระทบจากเอดส์</option>
+                                <option value="เด็กเร่ร่อน">เด็กเร่ร่อน</option>
+                                <option value="เด็กในสถานพินิจและคุ้มครองเด็กเยาวชน">เด็กในสถานพินิจและคุ้มครองเด็กเยาวชน</option>
+                                <option value="เด็กถูกทอดทิ้ง">เด็กถูกทอดทิ้ง</option>
+                                <option value="เด็กที่อยู่ในธุรกิจทางเพศ">เด็กที่อยู่ในธุรกิจทางเพศ</option>
+                                <option value="เด็กถูกบังคับให้ขายแรงงาน">เด็กถูกบังคับให้ขายแรงงาน</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">ส่วนสูง (ซม.)</label>
+                                <input type="number" name="height" required min="50" max="250" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">น้ำหนัก (กก.)</label>
+                                <input type="number" name="weight" required min="10" max="300" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">ความถนัด/พิเศษ (ถ้ามี)</label>
+                                <input type="text" name="talent" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ส่วนที่ 2 -->
+                    <section class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-lg font-bold text-blue-800 border-b-2 border-yellow-400 pb-2 mb-4 inline-block">ส่วนที่ 2 ที่อยู่</h3>
+                        <h4 class="font-semibold text-gray-700 mb-2">ที่อยู่ตามทะเบียนบ้าน</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                            <div><label class="block text-xs text-gray-600 required">บ้านเลขที่</label><input type="text" id="h_no" name="h_no" required class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600">หมู่ที่ (ถ้ามี)</label><input type="text" id="h_moo" name="h_moo" class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600">ซอย (ถ้ามี)</label><input type="text" id="h_soi" name="h_soi" class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600">ถนน (ถ้ามี)</label><input type="text" id="h_road" name="h_road" class="w-full border p-2 rounded"></div>
+                            
+                            <div><label class="block text-xs text-gray-600 required">ตำบล</label><input type="text" id="h_subdist" name="h_subdist" required class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600 required">อำเภอ</label><input type="text" id="h_dist" name="h_dist" required class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-2"><label class="block text-xs text-gray-600 required">จังหวัด</label><input type="text" id="h_prov" name="h_prov" required class="w-full border p-2 rounded"></div>
+                        </div>
+
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-semibold text-gray-700">ที่อยู่ปัจจุบัน</h4>
+                            <label class="flex items-center space-x-2 text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded cursor-pointer border border-blue-200 hover:bg-blue-100">
+                                <input type="checkbox" id="copyAddress" onchange="copyAddressData()" class="rounded text-blue-600">
+                                <span>ตรงกับทะเบียนบ้าน</span>
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                            <div><label class="block text-xs text-gray-600 required">บ้านเลขที่</label><input type="text" id="c_no" name="c_no" required class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600">หมู่ที่ (ถ้ามี)</label><input type="text" id="c_moo" name="c_moo" class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600">ซอย (ถ้ามี)</label><input type="text" id="c_soi" name="c_soi" class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600">ถนน (ถ้ามี)</label><input type="text" id="c_road" name="c_road" class="w-full border p-2 rounded"></div>
+                            
+                            <div><label class="block text-xs text-gray-600 required">ตำบล</label><input type="text" id="c_subdist" name="c_subdist" required class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600 required">อำเภอ</label><input type="text" id="c_dist" name="c_dist" required class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-2"><label class="block text-xs text-gray-600 required">จังหวัด</label><input type="text" id="c_prov" name="c_prov" required class="w-full border p-2 rounded"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-t pt-4 mt-4">
+                            <div><label class="block text-sm text-gray-700 required">โทรศัพท์</label><input type="tel" name="phone" required class="w-full border p-2 rounded mt-1"></div>
+                            <div><label class="block text-sm text-gray-700">อีเมล (ถ้ามี)</label><input type="email" name="email" class="w-full border p-2 rounded mt-1"></div>
+                            <div><label class="block text-sm text-gray-700">Line ID (ถ้ามี)</label><input type="text" name="line" class="w-full border p-2 rounded mt-1"></div>
+                        </div>
+                    </section>
+
+                    <!-- ส่วนที่ 3 -->
+                    <section class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-lg font-bold text-blue-800 border-b-2 border-yellow-400 pb-2 mb-4 inline-block">ส่วนที่ 3 ครอบครัว</h3>
+                        <div class="grid grid-cols-2 gap-4 mb-6 bg-white p-4 rounded border">
+                            <div><label class="block text-sm text-gray-700 required">จำนวนพี่น้อง (คน)</label><input type="number" name="siblings" required min="0" class="w-full border p-2 rounded mt-1"></div>
+                            <div><label class="block text-sm text-gray-700 required">กำลังศึกษา (คน)</label><input type="number" name="siblingsStudy" required min="0" class="w-full border p-2 rounded mt-1"></div>
+                        </div>
+
+                        <h4 class="font-semibold text-gray-700 mb-2">ข้อมูลบิดา</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-6 bg-white p-4 rounded border">
+                            <div class="md:col-span-3">
+                                <label class="block text-xs text-gray-600 required">คำนำหน้า</label>
+                                <select name="f_prefix" id="f_prefixSelect" onchange="handleDynamicSelect('f_prefixSelect', 'f_prefixContainer')" required class="w-full border p-2 rounded bg-white">
+                                    <option value="">-เลือก-</option><option value="นาย">นาย</option><option value="อื่น ๆ (ระบุ)">อื่น ๆ (ระบุ)</option>
+                                </select>
+                                <div id="f_prefixContainer" class="mt-1 hidden"></div>
+                            </div>
+                            <div class="md:col-span-3"><label class="block text-xs text-gray-600 required">ชื่อ</label><input type="text" name="f_name" required class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-3"><label class="block text-xs text-gray-600 required">สกุล</label><input type="text" name="f_last" required class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-2"><label class="block text-xs text-gray-600 required">อาชีพ</label><input type="text" name="f_occ" required class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-1"><label class="block text-xs text-gray-600">รายได้/ปี</label><input type="text" name="f_inc" oninput="formatCurrencyInput(this)" class="w-full border p-2 rounded"></div>
+                        </div>
+
+                        <h4 class="font-semibold text-gray-700 mb-2">ข้อมูลมารดา</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-6 bg-white p-4 rounded border">
+                            <div class="md:col-span-3">
+                                <label class="block text-xs text-gray-600 required">คำนำหน้า</label>
+                                <select name="m_prefix" id="m_prefixSelect" onchange="handleDynamicSelect('m_prefixSelect', 'm_prefixContainer')" required class="w-full border p-2 rounded bg-white">
+                                    <option value="">-เลือก-</option><option value="นาง">นาง</option><option value="นางสาว">นางสาว</option><option value="อื่น ๆ (ระบุ)">อื่น ๆ (ระบุ)</option>
+                                </select>
+                                <div id="m_prefixContainer" class="mt-1 hidden"></div>
+                            </div>
+                            <div class="md:col-span-3"><label class="block text-xs text-gray-600 required">ชื่อ</label><input type="text" name="m_name" required class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-3"><label class="block text-xs text-gray-600 required">สกุล</label><input type="text" name="m_last" required class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-2"><label class="block text-xs text-gray-600 required">อาชีพ</label><input type="text" name="m_occ" required class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-1"><label class="block text-xs text-gray-600">รายได้/ปี</label><input type="text" name="m_inc" oninput="formatCurrencyInput(this)" class="w-full border p-2 rounded"></div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
+                            <h4 class="font-semibold text-gray-700 mb-2 sm:mb-0">ผู้ปกครอง/บุคคลอ้างอิง</h4>
+                            <div class="flex space-x-2 text-xs">
+                                <button type="button" onclick="copyParentData('father')" class="px-2 py-1 bg-blue-50 text-blue-600 border border-blue-200 rounded hover:bg-blue-100 transition">ดึงข้อมูลบิดา</button>
+                                <button type="button" onclick="copyParentData('mother')" class="px-2 py-1 bg-pink-50 text-pink-600 border border-pink-200 rounded hover:bg-pink-100 transition">ดึงข้อมูลมารดา</button>
+                                <button type="button" onclick="clearParentData()" class="px-2 py-1 bg-gray-50 text-gray-600 border border-gray-200 rounded hover:bg-gray-100 transition">ล้างข้อมูล</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-white p-4 rounded border">
+                            <div class="md:col-span-2">
+                                <label class="block text-xs text-gray-600">คำนำหน้า</label>
+                                <select name="p_prefix" id="p_prefixSelect" onchange="handleDynamicSelect('p_prefixSelect', 'p_prefixContainer')" class="w-full border p-2 rounded bg-white">
+                                    <option value="">-เลือก-</option><option value="นาย">นาย</option><option value="นาง">นาง</option><option value="นางสาว">นางสาว</option><option value="อื่น ๆ (ระบุ)">อื่น ๆ (ระบุ)</option>
+                                </select>
+                                <div id="p_prefixContainer" class="mt-1 hidden"></div>
+                            </div>
+                            <div class="md:col-span-3"><label class="block text-xs text-gray-600">ชื่อ</label><input type="text" name="p_name" class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-3"><label class="block text-xs text-gray-600">สกุล</label><input type="text" name="p_last" class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-2"><label class="block text-xs text-gray-600">ความเกี่ยวข้อง</label><input type="text" name="p_rel" class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-1"><label class="block text-xs text-gray-600">อาชีพ</label><input type="text" name="p_occ" class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-1"><label class="block text-xs text-gray-600">รายได้/ปี</label><input type="text" name="p_inc" oninput="formatCurrencyInput(this)" class="w-full border p-2 rounded"></div>
+                        </div>
+                    </section>
+
+                    <!-- ส่วนที่ 4 -->
+                    <section class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-lg font-bold text-blue-800 border-b-2 border-yellow-400 pb-2 mb-4 inline-block">ส่วนที่ 4 วุฒิการศึกษาเดิม</h3>
+                        <div class="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <label class="flex items-center space-x-3 mb-3 cursor-pointer">
+                                <input type="checkbox" name="dhammaCheck" id="dhammaCheck" onchange="toggleDhamma()" class="w-5 h-5 text-yellow-600 rounded">
+                                <span class="font-bold text-yellow-800">มีวุฒิทางธรรม</span>
+                            </label>
+                            <div id="dhammaDetails" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 pl-8">
+                                <div><label class="block text-sm text-gray-700">ชื่อวุฒิ</label><input type="text" name="dhammaName" id="dhammaName" class="w-full border p-2 rounded mt-1"></div>
+                                <div><label class="block text-sm text-gray-700">ปีที่จบ</label><input type="text" name="dhammaYear" id="dhammaYear" class="w-full border p-2 rounded mt-1"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 required">ระดับการศึกษาเดิม</label>
+                                <select name="oldEdu" required class="w-full border p-2 rounded mt-1 bg-white">
+                                    <option value="">-- เลือก --</option>
+                                    <option value="ไม่มีวุฒิ">ไม่มีวุฒิ</option>
+                                    <option value="ประถมศึกษา">ประถมศึกษา</option>
+                                    <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
+                                </select>
+                            </div>
+                            <div><label class="block text-sm font-medium text-gray-700 required">ปีที่จบ (พ.ศ.)</label><input type="text" name="oldGradYear" required class="w-full border p-2 rounded mt-1" maxlength="4" placeholder="เช่น 2565"></div>
+                            <div><label class="block text-sm font-medium text-gray-700 required">ชื่อสถานศึกษาเดิม</label><input type="text" name="oldSchName" required class="w-full border p-2 rounded mt-1"></div>
+                        </div>
+                        
+                        <h4 class="font-semibold text-gray-700 mb-2 mt-4 text-sm">ที่ตั้งสถานศึกษาเดิม</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-white p-4 rounded border">
+                            <div><label class="block text-xs text-gray-600">เลขที่ (ถ้ามี)</label><input type="text" name="s_no" class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600">หมู่ที่ (ถ้ามี)</label><input type="text" name="s_moo" class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600">ซอย (ถ้ามี)</label><input type="text" name="s_soi" class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600">ถนน (ถ้ามี)</label><input type="text" name="s_road" class="w-full border p-2 rounded"></div>
+                            
+                            <div><label class="block text-xs text-gray-600 required">ตำบล</label><input type="text" name="s_subdist" required class="w-full border p-2 rounded"></div>
+                            <div><label class="block text-xs text-gray-600 required">อำเภอ</label><input type="text" name="s_dist" required class="w-full border p-2 rounded"></div>
+                            <div class="md:col-span-2"><label class="block text-xs text-gray-600 required">จังหวัด</label><input type="text" name="s_prov" required class="w-full border p-2 rounded"></div>
+                        </div>
+                    </section>
+
+                    <!-- ส่วนที่ 5 -->
+                    <section class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-lg font-bold text-blue-800 border-b-2 border-yellow-400 pb-2 mb-4 inline-block">ส่วนที่ 5 หลักฐานการสมัคร</h3>
+                        <label class="block text-sm font-medium text-gray-700 mb-3 required">หลักฐานการสมัครที่ผู้สมัครยื่นในวันนี้ (เลือกได้หลายข้อ)</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6 bg-white p-4 rounded border">
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="docs" value="ใบสมัครขึ้นทะเบียนผู้เรียน" class="mt-1"><span>ใบสมัครขึ้นทะเบียนผู้เรียน</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="docs" value="รูปถ่าย 1 นิ้ว จำนวน 2 รูป" class="mt-1"><span>รูปถ่าย 1 นิ้ว จำนวน 2 รูป</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="docs" value="สำเนาทะเบียนบ้าน พร้อมฉบับจริง" class="mt-1"><span>สำเนาทะเบียนบ้าน พร้อมฉบับจริง</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="docs" value="สำเนาบัตรประชาชน พร้อมฉบับจริง" class="mt-1"><span>สำเนาบัตรประชาชน พร้อมฉบับจริง</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="docs" value="สำเนาระเบียนแสดงผลการเรียน หรือประกาศนียบัตร จำนวน 2 ฉบับ พร้อมฉบับจริง ด้านหน้า" class="mt-1"><span>สำเนาระเบียนแสดงผลการเรียนฯ ด้านหน้า 2 ฉบับ</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="docs" value="สำเนาระเบียนแสดงผลการเรียน หรือประกาศนียบัตร จำนวน 2 ฉบับ พร้อมฉบับจริง ด้านหลัง" class="mt-1"><span>สำเนาระเบียนแสดงผลการเรียนฯ ด้านหลัง 2 ฉบับ</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="docs" value="สำเนาทะเบียนบ้าน และสำเนาบัตรประชาชนบิดา - มารดา ผู้ปกครอง (ถ้ามี)" class="mt-1"><span>สำเนาทะเบียนบ้าน/บัตร ปชช. บิดา-มารดา (ถ้ามี)</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="docs" value="สำเนาเอกสารอื่น ๆ พร้อมฉบับจริง (ถ้ามี) เช่น ใบเปลี่ยนชื่อ - ชื่อสกุล ใบทะเบียนสมรส ใบสำคัญการหย่า ฯลฯ" class="mt-1"><span>เอกสารอื่นๆ (เปลี่ยนชื่อ, สมรส ฯลฯ) (ถ้ามี)</span></label>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 required">อัปโหลดภาพถ่ายหน้าตรง</label>
+                            <input type="file" id="imageUpload" accept="image/*" required class="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                            <div class="mt-4 flex justify-center">
+                                <img id="imagePreview" src="" class="hidden max-h-48 rounded-lg shadow-md border-2 border-gray-200">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ส่วนที่ 6 -->
+                    <section class="bg-red-50 p-6 rounded-lg border border-red-200">
+                        <h3 class="text-lg font-bold text-red-800 border-b-2 border-red-400 pb-2 mb-4 inline-block">ส่วนที่ 6 บันทึกเพิ่มเติม (เอกสารที่ขาด)</h3>
+                        <p class="text-xs text-red-600 mb-4">* สำหรับเจ้าหน้าที่: หากเอกสารไม่ครบ กรุณากำหนดวันและติ๊กเลือกเอกสารที่ผู้สมัครต้องนำมายื่นเพิ่มเติม</p>
+                        
+                        <div class="mb-4 flex flex-col md:flex-row md:items-center gap-2">
+                            <label class="text-sm font-medium text-gray-700">ให้ผู้สมัครนำหลักฐานยื่นเพิ่มเติม ภายในวันที่</label>
+                            <input type="text" name="missingDocsDate" class="border border-gray-300 p-2 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 flex-1" placeholder="เช่น 31 ตุลาคม 2567">
+                        </div>
+                        
+                        <label class="block text-sm font-medium text-gray-700 mb-3">หลักฐานที่ต้องยื่นเพิ่มเติม (ติ๊กข้อที่ขาด)</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-white p-4 rounded border border-red-100">
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="missingDocs" value="สำเนาทะเบียนบ้าน พร้อมฉบับจริง" class="mt-1"><span class="text-gray-700">สำเนาทะเบียนบ้าน พร้อมฉบับจริง</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="missingDocs" value="สำเนาบัตรประชาชน พร้อมฉบับจริง" class="mt-1"><span class="text-gray-700">สำเนาบัตรประชาชน พร้อมฉบับจริง</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="missingDocs" value="สำเนาระเบียนแสดงผลการเรียน หรือประกาศนียบัตร จำนวน 2 ฉบับ พร้อมฉบับจริง ด้านหน้า" class="mt-1"><span class="text-gray-700">สำเนาระเบียนแสดงผลการเรียนฯ ด้านหน้า 2 ฉบับ</span></label>
+                            <label class="flex items-start space-x-2"><input type="checkbox" name="missingDocs" value="สำเนาทะเบียนบ้าน และสำเนาบัตรประชาชนบิดา - มารดา ผู้ปกครอง (ถ้ามี)" class="mt-1"><span class="text-gray-700">สำเนาทะเบียนบ้าน/บัตร ปชช. บิดา-มารดา (ถ้ามี)</span></label>
+                            <div class="flex items-start space-x-2 col-span-1 md:col-span-2">
+                                <input type="checkbox" id="missingDocOtherCheck" name="missingDocs" value="อื่นๆ" class="mt-2" onchange="document.getElementById('missingDocOtherText').disabled = !this.checked">
+                                <div class="flex-1 flex items-center space-x-2">
+                                    <span class="mt-1 whitespace-nowrap text-gray-700">สำเนาเอกสารอื่น ๆ (ระบุ)</span>
+                                    <input type="text" id="missingDocOtherText" name="missingDocOtherText" class="border-b border-gray-400 bg-transparent flex-1 focus:outline-none focus:border-red-500 px-2 py-1 disabled:opacity-50" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ส่วนที่ 7 (รองรับทั้งวาดลายเซ็นและอัปโหลดไฟล์รูปภาพ ทั้ง 2 ฝั่ง) -->
+                    <section class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                        <h3 class="text-lg font-bold text-blue-800 border-b-2 border-yellow-400 pb-2 mb-4 inline-block">ส่วนที่ 7 การลงนาม</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- ฝั่งผู้สมัคร -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="block text-sm font-bold text-gray-700 required">ลายมือชื่อผู้สมัคร</label>
+                                    <div class="space-x-1 text-xs">
+                                        <button type="button" onclick="switchSigMode('app', 'draw')" id="btnAppDraw" class="px-2.5 py-1 bg-blue-600 text-white rounded font-medium transition">✏️ วาดลายเซ็น</button>
+                                        <button type="button" onclick="switchSigMode('app', 'upload')" id="btnAppUpload" class="px-2.5 py-1 bg-gray-200 text-gray-700 rounded font-medium transition">📁 อัปโหลดรูป</button>
+                                    </div>
+                                </div>
+
+                                <div id="appDrawArea">
+                                    <canvas id="applicantPad" class="sig-canvas"></canvas>
+                                    <div class="mt-2 text-right">
+                                        <button type="button" onclick="if(applicantSignaturePad) applicantSignaturePad.clear()" class="text-xs px-3 py-1 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded transition">ล้างลายเซ็น</button>
+                                    </div>
+                                </div>
+
+                                <div id="appUploadArea" class="hidden">
+                                    <input type="file" id="applicantUpload" accept="image/*" class="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                                    <p class="text-[11px] text-gray-500 mt-1">* รองรับไฟล์ PNG, JPG (ระบบจะปรับพื้นหลังให้โปร่งใสอัตโนมัติ)</p>
+                                    <div class="mt-3 flex justify-center bg-gray-50 p-2 rounded border border-dashed border-gray-300 min-h-[100px] items-center">
+                                        <img id="applicantImagePreview" src="" class="hidden max-h-24 rounded object-contain">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ฝั่งผู้รับสมัคร -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="block text-sm font-bold text-gray-700 required">ลายมือชื่อผู้รับสมัคร</label>
+                                    <div class="space-x-1 text-xs">
+                                        <button type="button" onclick="switchSigMode('reg', 'draw')" id="btnRegDraw" class="px-2.5 py-1 bg-blue-600 text-white rounded font-medium transition">✏️ วาดลายเซ็น</button>
+                                        <button type="button" onclick="switchSigMode('reg', 'upload')" id="btnRegUpload" class="px-2.5 py-1 bg-gray-200 text-gray-700 rounded font-medium transition">📁 อัปโหลดรูป</button>
+                                    </div>
+                                </div>
+
+                                <div id="regDrawArea">
+                                    <canvas id="registrarPad" class="sig-canvas"></canvas>
+                                    <div class="mt-2 text-right">
+                                        <button type="button" onclick="if(registrarSignaturePad) registrarSignaturePad.clear()" class="text-xs px-3 py-1 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded transition">ล้างลายเซ็น</button>
+                                    </div>
+                                </div>
+
+                                <div id="regUploadArea" class="hidden">
+                                    <input type="file" id="registrarUpload" accept="image/*" class="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                                    <p class="text-[11px] text-gray-500 mt-1">* รองรับไฟล์ PNG, JPG (ระบบจะปรับพื้นหลังให้โปร่งใสอัตโนมัติ)</p>
+                                    <div class="mt-3 flex justify-center bg-gray-50 p-2 rounded border border-dashed border-gray-300 min-h-[100px] items-center">
+                                        <img id="registrarImagePreview" src="" class="hidden max-h-24 rounded object-contain">
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                    <select name="registrarName" required class="block w-full text-sm rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                                        <option value="">-- เลือกชื่อผู้รับสมัคร --</option>
+                                        <option value="นางสาวศิริญา  สอนสิทธิ์">นางสาวศิริญา  สอนสิทธิ์</option>
+                                         <option value="นางสาวศิริกานดา ทองอินทร์">นางสาวศิริกานดา ทองอินทร์</option>
+                                         <option value="นางสาวกุลจิรา ศรีวิวัฒน์">นางสาวกุลจิรา ศรีวิวัฒน์</option>                                        
+                                        <option value="นางขนิษฐา สรรพทรัพย์">นางขนิษฐา สรรพทรัพย์</option>
+                                        <option value="นางสาวจุฬาลักษณ์ สารธิราช">นางสาวจุฬาลักษณ์ สารธิราช</option>
+                                        <option value="นางสำราญ  อุดม">นางสำราญ  อุดม</option>
+                                        <option value="นางสาววรินทร สังข์ลาย">นางสาววรินทร สังข์ลาย</option>                                        
+                                        <option value="นางสาวณีรนุช อินทรพานิชย์">นางสาวณีรนุช อินทรพานิชย์</option>
+                                        <option value="นางสาวจุรีพร  บุญเสริม">นางสาวจุรีพร  บุญเสริม</option>
+                                        <option value="นางสาวพิมวิกา แก้วมุงคุณ">นางสาวพิมวิกา แก้วมุงคุณ</option>
+                                        <option value="นายวีรธนันต์ ทุมโยมา">นายวีรธนันต์ ทุมโยมา</option>
+                                         <option value="นางสาวจุรีพร  บุญเสริม">นางสาวจุรีพร  บุญเสริม</option>
+                                        <option value="นางสาวพิมวิกา แก้วมุงคุณ">นางสาวพิมวิกา แก้วมุงคุณ</option>
+                                        <option value="นายขจรศักดิื  ทองห่อ">นายขจรศักดิ์ ทองห่อ</option>
+                                        <option value="นางสาวสุพัตรา พรมพันห่าว">นางสาวสุพัตรา พรมพันห่าว</option>
+                                        <option value="นายเพียงเกษ เอกพันธุ์">นางสาวสุพัตรา พรมพันห่าว</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="bg-gray-100 px-6 py-4 flex justify-end gap-3 border-t border-gray-200">
+                    <button type="button" onclick="resetForm()" class="px-6 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-lg transition shadow-sm">ล้างข้อมูล</button>
+                    <button type="submit" id="submitBtn" class="px-8 py-2 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition flex items-center">บันทึกข้อมูล</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- หน้าสั่งพิมพ์ A4 -->
+        <div id="printArea" class="hidden a4-print-area">
+            <div class="flex justify-between items-start mb-4 no-print">
+                <button type="button" onclick="closePrintView()" class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 text-sm font-bold shadow-sm">← กลับหน้าข้อมูล</button>
+                <button type="button" onclick="window.print()" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-bold flex items-center shadow-md">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    สั่งพิมพ์หน้านี้ (A4 หน้าเดียว)
+                </button>
+            </div>
+
+            <div class="pf-header">
+                <div class="pf-title">ใบสมัครขึ้นทะเบียนเป็นผู้เรียน</div>
+                <div class="pf-subtitle">หลักสูตรส่งเสริมการเรียนรู้เพื่อคุณวุฒิตามระดับการศึกษาขั้นพื้นฐาน พุทธศักราช 2567</div>
+                <div class="pf-sub2">ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอโซ่พิสัย</div>
+                
+                <div id="pr_photo_box" style="position: absolute; right: 0; top: -10px; width: 2.5cm; height: 3.2cm; border: 1px solid #000; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10pt; background-color: #fff; overflow: hidden; z-index: 10;">
+                    รูปถ่าย<br>1 นิ้ว
+                </div>
+            </div>
+            <div class="pf-line"></div>
+
+            <div class="pf-section">ข้อมูลส่วนตัว</div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">เลขประจำตัวประชาชน</span><span class="pf-val" id="pr_idcard" style="letter-spacing: 0.5px; font-weight: bold; flex-grow:0; width: 165px;"></span></div>
+                <div class="pf-item"><span class="pf-label">ระดับ</span><span class="pf-val" id="pr_level"></span></div>
+                <div class="pf-item avoid-photo" style="flex-grow:0;"><span class="pf-label">การเทียบโอน</span><span class="pf-val" id="pr_transfer" style="width: 80px;"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item"><span class="pf-label">ศกร.ตำบล</span><span class="pf-val" id="pr_learning_center"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow: 0;"><span class="pf-label">เพศ</span><span class="pf-box" id="pr_gender_m"></span> ชาย <span class="pf-box ml-1" id="pr_gender_f"></span> หญิง</div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">คำนำหน้า</span><span class="pf-val" id="pr_prefix" style="flex-grow:0; width: 55px;"></span></div>
+                <div class="pf-item"><span class="pf-label">ชื่อ</span><span class="pf-val" id="pr_fname"></span></div>
+                <div class="pf-item avoid-photo"><span class="pf-label">สกุล</span><span class="pf-val" id="pr_lname"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item"><span class="pf-label">ศาสนา</span><span class="pf-val" id="pr_religion"></span></div>
+                <div class="pf-item"><span class="pf-label">สัญชาติ</span><span class="pf-val" id="pr_nat"></span></div>
+                <div class="pf-item avoid-photo"><span class="pf-label">อาชีพ</span><span class="pf-val" id="pr_occ"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow: 0;"><span class="pf-label">ความพิการ</span><span class="pf-box" id="pr_dis_no"></span> ไม่พิการ <span class="pf-box ml-1" id="pr_dis_yes"></span> พิการ <span class="pf-val" id="pr_dis_text" style="flex-grow:0; width: 110px;"></span></div>
+                <div class="pf-item"><span class="pf-label">วันเกิด</span><span class="pf-val" id="pr_dob" style="flex-grow:0; width: 110px;"></span></div>
+                <div class="pf-item" style="flex-grow: 0;"><span class="pf-label">อายุ</span><span class="pf-val" id="pr_age" style="flex-grow:0; width: 30px;"></span><span class="pf-label ml-0.5">ปี</span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item"><span class="pf-label">ความด้อยโอกาส</span><span class="pf-box" id="pr_disadv_no"></span> ไม่ด้อยโอกาส <span class="pf-box ml-1" id="pr_disadv_yes"></span> ด้อยโอกาส <span class="pf-val" id="pr_disadv_text" style="flex-grow:0; width: 220px;"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow: 0;"><span class="pf-label">ส่วนสูง</span><span class="pf-val" id="pr_height" style="flex-grow:0; width: 45px;"></span><span class="pf-label ml-0.5">ซม.</span></div>
+                <div class="pf-item ml-2" style="flex-grow: 0;"><span class="pf-label">น้ำหนัก</span><span class="pf-val" id="pr_weight" style="flex-grow:0; width: 45px;"></span><span class="pf-label ml-0.5">กก.</span></div>
+                <div class="pf-item ml-2"><span class="pf-label">ความถนัด/พิเศษ</span><span class="pf-val" id="pr_talent"></span></div>
+            </div>
+
+            <div class="pf-section">ที่อยู่</div>
+            <div class="pf-row font-bold"><span class="pf-label">ที่อยู่ตามทะเบียนบ้าน</span></div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">บ้านเลขที่</span><span class="pf-val" id="pr_h_no" style="width: 45px;"></span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">หมู่ที่</span><span class="pf-val" id="pr_h_moo" style="width: 35px;"></span></div>
+                <div class="pf-item"><span class="pf-label">ซอย</span><span class="pf-val" id="pr_h_soi"></span></div>
+                <div class="pf-item"><span class="pf-label">ถนน</span><span class="pf-val" id="pr_h_road"></span></div>
+                <div class="pf-item"><span class="pf-label">ตำบล</span><span class="pf-val" id="pr_h_sub"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item"><span class="pf-label">อำเภอ</span><span class="pf-val" id="pr_h_dist"></span></div>
+                <div class="pf-item"><span class="pf-label">จังหวัด</span><span class="pf-val" id="pr_h_prov"></span></div>
+            </div>
+
+            <div class="pf-row font-bold mt-0.5">
+                <span class="pf-label">ที่อยู่ปัจจุบัน</span> 
+                <span class="pf-box ml-2 font-normal" id="pr_c_same"></span> <span class="pf-label font-normal">ตรงกับทะเบียนบ้าน</span>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">บ้านเลขที่</span><span class="pf-val" id="pr_c_no" style="width: 45px;"></span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">หมู่ที่</span><span class="pf-val" id="pr_c_moo" style="width: 35px;"></span></div>
+                <div class="pf-item"><span class="pf-label">ซอย</span><span class="pf-val" id="pr_c_soi"></span></div>
+                <div class="pf-item"><span class="pf-label">ถนน</span><span class="pf-val" id="pr_c_road"></span></div>
+                <div class="pf-item"><span class="pf-label">ตำบล</span><span class="pf-val" id="pr_c_sub"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item"><span class="pf-label">อำเภอ</span><span class="pf-val" id="pr_c_dist"></span></div>
+                <div class="pf-item"><span class="pf-label">จังหวัด</span><span class="pf-val" id="pr_c_prov"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item"><span class="pf-label">โทรศัพท์</span><span class="pf-val" id="pr_phone"></span></div>
+                <div class="pf-item"><span class="pf-label">อีเมล</span><span class="pf-val" id="pr_email"></span></div>
+                <div class="pf-item"><span class="pf-label">Line ID</span><span class="pf-val" id="pr_line"></span></div>
+            </div>
+
+            <div class="pf-section">ครอบครัว</div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">จำนวนพี่น้อง</span><span class="pf-val" id="pr_sib" style="width: 35px;"></span><span class="pf-label ml-0.5">คน</span></div>
+                <div class="pf-item ml-4"><span class="pf-label">จำนวนพี่น้องกำลังศึกษา</span><span class="pf-val" id="pr_sib_s" style="width: 35px;"></span><span class="pf-label ml-0.5">คน</span></div>
+            </div>
+            <div class="pf-row font-bold mt-0.5"><span class="pf-label">ข้อมูลบิดา</span></div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label font-normal">คำนำหน้า</span><span class="pf-val" id="pr_f_prefix" style="width: 50px;"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">ชื่อ</span><span class="pf-val" id="pr_f_fname"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">สกุล</span><span class="pf-val" id="pr_f_lname"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">อาชีพ</span><span class="pf-val" id="pr_f_occ"></span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label font-normal">รายได้/ปี</span><span class="pf-val" id="pr_f_inc" style="width: 65px;"></span><span class="pf-label font-normal ml-0.5">บาท</span></div>
+            </div>
+            <div class="pf-row font-bold mt-0.5"><span class="pf-label">ข้อมูลมารดา</span></div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label font-normal">คำนำหน้า</span><span class="pf-val" id="pr_m_prefix" style="width: 50px;"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">ชื่อ</span><span class="pf-val" id="pr_m_fname"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">สกุล</span><span class="pf-val" id="pr_m_lname"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">อาชีพ</span><span class="pf-val" id="pr_m_occ"></span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label font-normal">รายได้/ปี</span><span class="pf-val" id="pr_m_inc" style="width: 65px;"></span><span class="pf-label font-normal ml-0.5">บาท</span></div>
+            </div>
+            <div class="pf-row font-bold mt-0.5"><span class="pf-label">ผู้ปกครอง/บุคคลอ้างอิง</span></div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label font-normal">คำนำหน้า</span><span class="pf-val" id="pr_p_prefix" style="width: 50px;"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">ชื่อ</span><span class="pf-val" id="pr_p_fname"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">สกุล</span><span class="pf-val" id="pr_p_lname"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">ความเกี่ยวข้อง</span><span class="pf-val" id="pr_p_rel"></span></div>
+                <div class="pf-item"><span class="pf-label font-normal">อาชีพ</span><span class="pf-val" id="pr_p_occ"></span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label font-normal">รายได้/ปี</span><span class="pf-val" id="pr_p_inc" style="width: 60px;"></span><span class="pf-label font-normal ml-0.5">บาท</span></div>
+            </div>
+
+            <div class="pf-section">วุฒิการศึกษาเดิม</div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-box" id="pr_dhamma_chk"></span><span class="pf-label">วุฒิทางธรรม</span></div>
+                <div class="pf-item ml-2"><span class="pf-label">ชื่อวุฒิ</span><span class="pf-val" id="pr_dhamma_name"></span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">ปีที่จบ</span><span class="pf-val" id="pr_dhamma_year" style="width: 55px;"></span></div>
+            </div>
+            <div class="pf-row font-bold mt-0.5"><span class="pf-label">ระดับการศึกษาเดิม</span></div>
+            <div class="pf-row">
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-box" id="pr_edu_none"></span><span class="pf-label">ไม่มีวุฒิ</span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-box" id="pr_edu_prathom"></span><span class="pf-label">ประถมศึกษา</span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-box" id="pr_edu_m1"></span><span class="pf-label">มัธยมศึกษาตอนต้น</span></div>
+                <div class="pf-item ml-2" style="flex-grow:0;"><span class="pf-label">ปีที่จบ</span><span class="pf-val" id="pr_edu_year" style="width: 55px;"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item"><span class="pf-label">ชื่อสถานศึกษาเดิม</span><span class="pf-val" id="pr_edu_sch"></span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">เลขที่</span><span class="pf-val" id="pr_s_no" style="width: 35px;"></span></div>
+                <div class="pf-item" style="flex-grow:0;"><span class="pf-label">หมู่</span><span class="pf-val" id="pr_s_moo" style="width: 30px;"></span></div>
+                <div class="pf-item"><span class="pf-label">ซอย</span><span class="pf-val" id="pr_s_soi"></span></div>
+                <div class="pf-item"><span class="pf-label">ถนน</span><span class="pf-val" id="pr_s_road"></span></div>
+            </div>
+            <div class="pf-row">
+                <div class="pf-item"><span class="pf-label">ตำบล</span><span class="pf-val" id="pr_s_sub"></span></div>
+                <div class="pf-item"><span class="pf-label">อำเภอ</span><span class="pf-val" id="pr_s_dist"></span></div>
+                <div class="pf-item"><span class="pf-label">จังหวัด</span><span class="pf-val" id="pr_s_prov"></span></div>
+            </div>
+
+            <div class="pf-section">หลักฐานการสมัคร</div>
+            <div class="flex flex-col gap-0.5 mb-1">
+                <div class="pf-doc-row"><span class="pf-box" id="pr_doc_1"></span><span class="leading-tight">ใบสมัครขึ้นทะเบียนผู้เรียน</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_doc_2"></span><span class="leading-tight">รูปถ่าย 1 นิ้ว จำนวน 2 รูป</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_doc_3"></span><span class="leading-tight">สำเนาทะเบียนบ้าน พร้อมฉบับจริง</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_doc_4"></span><span class="leading-tight">สำเนาบัตรประชาชน พร้อมฉบับจริง</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_doc_5"></span><span class="leading-tight">สำเนาระเบียนแสดงผลการเรียน หรือประกาศนียบัตร จำนวน 2 ฉบับ พร้อมฉบับจริง ด้านหน้า</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_doc_6"></span><span class="leading-tight">สำเนาทะเบียนบ้าน และสำเนาบัตรประชาชนบิดา - มารดา ผู้ปกครอง (ถ้ามี)</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_doc_7"></span><span class="leading-tight">สำเนาเอกสารอื่น ๆ พร้อมฉบับจริง (ถ้ามี) เช่น ใบเปลี่ยนชื่อ - ชื่อสกุล ใบทะเบียนสมรส ใบสำคัญการหย่า ฯลฯ</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_doc_8"></span><span class="leading-tight">สำเนาระเบียนแสดงผลการเรียน หรือประกาศนียบัตร จำนวน 2 ฉบับ พร้อมฉบับจริง ด้านหลัง</span></div>
+            </div>
+
+            <!-- ส่วนลงนามผู้สมัคร -->
+            <div class="flex items-start justify-end pr-6 mb-2 mt-2">
+                <div class="mr-2 pt-0.5 font-bold">ลงชื่อ</div>
+                <div class="flex flex-col items-center w-[220px] relative">
+                    <div class="h-6 flex justify-center items-center mb-0.5 w-full relative">
+                        <img id="pr_app_sig_img" src="" class="absolute bottom-[-8px] h-11 object-contain" style="display:none;" onerror="this.style.display='none'">
+                    </div>
+                    <div class="border-b border-dotted border-black w-full mb-1"></div>
+                    <div class="w-full flex justify-between items-center px-4">
+                        <span>(</span>
+                        <span class="font-bold text-blue-900 text-center" id="pr_sig_name" style="min-width: 120px;"></span>
+                        <span>)</span>
+                    </div>
+                    <div class="mt-0.5">วันที่ <span class="font-bold text-blue-900" id="pr_reg_date"></span></div>
+                </div>
+                <div class="ml-2 pt-0.5 font-bold">ผู้สมัคร</div>
+            </div>
+
+            <div class="pf-line-dash"></div>
+
+            <div class="pf-section mt-0.5">บันทึกเพิ่มเติม (เอกสารที่ขาด)</div>
+            <div class="flex items-baseline w-full mb-0.5">
+                <span class="mr-2">ให้ผู้สมัครนำหลักฐานยื่นเพิ่มเติม ภายในวันที่</span>
+                <span class="pf-val" id="pr_missing_date" style="flex-grow: 1; border-bottom: 1px dotted #000;"></span>
+            </div>
+            
+            <div class="flex flex-col gap-0.5 mb-1">
+                <div class="pf-doc-row"><span class="pf-box" id="pr_mdoc_2"></span><span class="leading-tight">สำเนาทะเบียนบ้าน พร้อมฉบับจริง</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_mdoc_3"></span><span class="leading-tight">สำเนาบัตรประชาชน พร้อมฉบับจริง</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_mdoc_4"></span><span class="leading-tight">สำเนาระเบียนแสดงผลการเรียน หรือประกาศนียบัตร จำนวน 2 ฉบับ พร้อมฉบับจริง ด้านหน้า</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_mdoc_5"></span><span class="leading-tight">สำเนาทะเบียนบ้าน และสำเนาบัตรประชาชนบิดา - มารดา ผู้ปกครอง (ถ้ามี)</span></div>
+                <div class="pf-doc-row"><span class="pf-box" id="pr_mdoc_6"></span><span class="leading-tight">สำเนาเอกสารอื่น ๆ (ระบุ) <span id="pr_mdoc_other" class="inline-block min-w-[200px] border-b border-dotted border-black px-2 text-blue-900"></span></span></div>
+            </div>
+
+            <!-- ส่วนลงนามผู้รับสมัคร -->
+            <div class="flex items-start justify-end pr-6 mt-2">
+                <div class="mr-2 pt-0.5 font-bold">ลงชื่อ</div>
+                <div class="flex flex-col items-center w-[220px] relative">
+                    <div class="h-6 flex justify-center items-center mb-0.5 w-full relative">
+                        <img id="pr_reg_sig_img" src="" class="absolute bottom-[-8px] h-11 object-contain" style="display:none;" onerror="this.style.display='none'">
+                    </div>
+                    <div class="border-b border-dotted border-black w-full mb-1"></div>
+                    <div class="w-full flex justify-between items-center px-4">
+                        <span>(</span>
+                        <span class="font-bold text-blue-900 text-center" id="pr_registrar_name" style="min-width: 120px;"></span>
+                        <span>)</span>
+                    </div>
+                    <div class="w-full text-center mt-0.5">
+                        วันที่ <span class="inline-block min-w-[100px] text-blue-900 font-bold" id="pr_reg_date2"></span>
+                    </div>
+                </div>
+                <div class="ml-2 pt-0.5 font-bold">ผู้รับสมัคร</div>
+            </div>
+
+            <div class="no-print bg-indigo-50 border border-indigo-200 p-3 rounded-lg mt-4 mb-2 shadow-sm text-sm">
+                <div class="font-bold text-indigo-800 mb-2 flex justify-between items-center">
+                    <span>🛠️ เครื่องมือปรับตำแหน่งและขนาดลายเซ็น (ก่อนสั่งพิมพ์)</span>
+                    <button onclick="resetSigAdjustments()" class="px-2 py-1 bg-white border border-indigo-300 text-indigo-600 rounded text-xs hover:bg-indigo-100 transition">รีเซ็ต</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-2 bg-white p-2 rounded border border-gray-200">
+                        <span class="font-semibold text-gray-700 w-20 text-xs">ผู้สมัคร :</span>
+                        <div class="flex space-x-1">
+                            <button onclick="adjustSig('app', 0, -2)" class="w-7 h-7 bg-gray-100 hover:bg-gray-200 border rounded flex items-center justify-center" title="เลื่อนขึ้น">⬆️</button>
+                            <button onclick="adjustSig('app', 0, 2)" class="w-7 h-7 bg-gray-100 hover:bg-gray-200 border rounded flex items-center justify-center" title="เลื่อนลง">⬇️</button>
+                            <button onclick="adjustSig('app', -2, 0)" class="w-7 h-7 bg-gray-100 hover:bg-gray-200 border rounded flex items-center justify-center" title="เลื่อนซ้าย">⬅️</button>
+                            <button onclick="adjustSig('app', 2, 0)" class="w-7 h-7 bg-gray-100 hover:bg-gray-200 border rounded flex items-center justify-center" title="เลื่อนขวา">➡️</button>
+                            <div class="w-px h-6 bg-gray-300 mx-1"></div>
+                            <button onclick="adjustSigSize('app', 0.1)" class="w-7 h-7 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded flex items-center justify-center font-bold" title="ขยาย">+</button>
+                            <button onclick="adjustSigSize('app', -0.1)" class="w-7 h-7 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded flex items-center justify-center font-bold" title="ย่อ">-</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white p-2 rounded border border-gray-200">
+                        <span class="font-semibold text-gray-700 w-20 text-xs">ผู้รับสมัคร :</span>
+                        <div class="flex space-x-1">
+                            <button onclick="adjustSig('reg', 0, -2)" class="w-7 h-7 bg-gray-100 hover:bg-gray-200 border rounded flex items-center justify-center" title="เลื่อนขึ้น">⬆️</button>
+                            <button onclick="adjustSig('reg', 0, 2)" class="w-7 h-7 bg-gray-100 hover:bg-gray-200 border rounded flex items-center justify-center" title="เลื่อนลง">⬇️</button>
+                            <button onclick="adjustSig('reg', -2, 0)" class="w-7 h-7 bg-gray-100 hover:bg-gray-200 border rounded flex items-center justify-center" title="เลื่อนซ้าย">⬅️</button>
+                            <button onclick="adjustSig('reg', 2, 0)" class="w-7 h-7 bg-gray-100 hover:bg-gray-200 border rounded flex items-center justify-center" title="เลื่อนขวา">➡️</button>
+                            <div class="w-px h-6 bg-gray-300 mx-1"></div>
+                            <button onclick="adjustSigSize('reg', 0.1)" class="w-7 h-7 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded flex items-center justify-center font-bold" title="ขยาย">+</button>
+                            <button onclick="adjustSigSize('reg', -0.1)" class="w-7 h-7 bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200 rounded flex items-center justify-center font-bold" title="ย่อ">-</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="loadingSpinner" class="absolute inset-0 bg-white/80 flex justify-center items-center z-50 flex-col hidden">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-800"></div>
+            <p class="mt-4 text-blue-800 font-bold animate-pulse" id="loadingText">กำลังประมวลผลข้อมูล...</p>
+        </div>
+    </main>
+
+    <footer class="sidebar-bg text-blue-300 py-2 px-6 text-xs flex flex-col md:flex-row justify-center items-center gap-1 md:gap-4 flex-shrink-0 z-10 no-print">
+        <p>พัฒนาโดย : 💻กลุ่มจัดการเรียนรู้</p>
+        <p>©ลิขสิทธิ์ 🏠ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอโซ่พิสัย</p>
+    </footer>
+
+    <script>
+        var allData = [];
+        var filteredData = [];
+        var currentPage = 1;
+        var itemsPerPage = 10;
+        var isAdmin = false;
+        var isAppFetched = false;
+        
+        var applicantSignaturePad;
+        var registrarSignaturePad;
+        
+        var appSigMode = 'draw';
+        var regSigMode = 'draw';
+        var uploadedApplicantBase64 = "";
+        var uploadedRegistrarBase64 = "";
+
+        var sigAdjust = {
+            app: { x: 0, y: 0, scale: 1 },
+            reg: { x: 0, y: 0, scale: 1 }
+        };
+
+        // ฟังก์ชันสลับโหมด วาดลายเซ็น / อัปโหลดรูป (รองรับทั้งผู้สมัครและผู้รับสมัคร)
+        function switchSigMode(role, mode) {
+            if (role === 'app') {
+                appSigMode = mode;
+                var drawArea = document.getElementById('appDrawArea');
+                var uploadArea = document.getElementById('appUploadArea');
+                var btnDraw = document.getElementById('btnAppDraw');
+                var btnUpload = document.getElementById('btnAppUpload');
+
+                if (mode === 'draw') {
+                    drawArea.classList.remove('hidden');
+                    uploadArea.classList.add('hidden');
+                    btnDraw.className = "px-2.5 py-1 bg-blue-600 text-white rounded font-medium transition";
+                    btnUpload.className = "px-2.5 py-1 bg-gray-200 text-gray-700 rounded font-medium transition";
+                    setTimeout(resizeSignatureCanvas, 50);
+                } else {
+                    drawArea.classList.add('hidden');
+                    uploadArea.classList.remove('hidden');
+                    btnUpload.className = "px-2.5 py-1 bg-blue-600 text-white rounded font-medium transition";
+                    btnDraw.className = "px-2.5 py-1 bg-gray-200 text-gray-700 rounded font-medium transition";
+                }
+            } else {
+                regSigMode = mode;
+                var drawArea = document.getElementById('regDrawArea');
+                var uploadArea = document.getElementById('regUploadArea');
+                var btnDraw = document.getElementById('btnRegDraw');
+                var btnUpload = document.getElementById('btnRegUpload');
+
+                if (mode === 'draw') {
+                    drawArea.classList.remove('hidden');
+                    uploadArea.classList.add('hidden');
+                    btnDraw.className = "px-2.5 py-1 bg-blue-600 text-white rounded font-medium transition";
+                    btnUpload.className = "px-2.5 py-1 bg-gray-200 text-gray-700 rounded font-medium transition";
+                    setTimeout(resizeSignatureCanvas, 50);
+                } else {
+                    drawArea.classList.add('hidden');
+                    uploadArea.classList.remove('hidden');
+                    btnUpload.className = "px-2.5 py-1 bg-blue-600 text-white rounded font-medium transition";
+                    btnDraw.className = "px-2.5 py-1 bg-gray-200 text-gray-700 rounded font-medium transition";
+                }
+            }
+        }
+
+        // ฟังก์ชันแปลงไฟล์รูปภาพที่อัปโหลด ให้มีพื้นหลังสีขาวทึบเสมอ (ป้องกัน Google Drive แปลงภาพใสเป็นกล่องดำ)
+        function convertUploadedSigToWhiteBg(file) {
+            return new Promise((resolve, reject) => {
+                var reader = new FileReader();
+                reader.onload = function(event) {
+                    var img = new Image();
+                    img.onload = function() {
+                        var canvas = document.createElement('canvas');
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        var ctx = canvas.getContext('2d');
+                        // รองพื้นหลังสีขาวทึบก่อนวาดรูปทับ
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 0, 0);
+                        resolve(canvas.toDataURL('image/png'));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        try {
+            var appUpload = document.getElementById('applicantUpload');
+            if(appUpload) {
+                appUpload.addEventListener('change', async function(e) {
+                    var file = e.target.files[0];
+                    if (file) {
+                        if(file.size > 2 * 1024 * 1024) {
+                            Swal.fire('ข้อผิดพลาด', 'ขนาดไฟล์ภาพลายเซ็นต้องไม่เกิน 2MB', 'error');
+                            this.value = '';
+                            return;
+                        }
+                        uploadedApplicantBase64 = await convertUploadedSigToWhiteBg(file);
+                        var preview = document.getElementById('applicantImagePreview');
+                        preview.src = uploadedApplicantBase64;
+                        preview.classList.remove('hidden');
+                    }
+                });
+            }
+
+            var regUpload = document.getElementById('registrarUpload');
+            if(regUpload) {
+                regUpload.addEventListener('change', async function(e) {
+                    var file = e.target.files[0];
+                    if (file) {
+                        if(file.size > 2 * 1024 * 1024) {
+                            Swal.fire('ข้อผิดพลาด', 'ขนาดไฟล์ภาพลายเซ็นต้องไม่เกิน 2MB', 'error');
+                            this.value = '';
+                            return;
+                        }
+                        uploadedRegistrarBase64 = await convertUploadedSigToWhiteBg(file);
+                        var preview = document.getElementById('registrarImagePreview');
+                        preview.src = uploadedRegistrarBase64;
+                        preview.classList.remove('hidden');
+                    }
+                });
+            }
+        } catch(e){}
+
+        function formatCurrencyInput(input) {
+            let val = input.value.replace(/,/g, '');
+            if (!isNaN(val) && val !== '') {
+                let parts = val.split('.');
+                parts[0] = Number(parts[0]).toLocaleString('en-US');
+                input.value = parts.join('.');
+            }
+        }
+
+        function handleDynamicSelect(selectId, containerId, customValue = '') {
+            var select = document.getElementById(selectId);
+            var container = document.getElementById(containerId);
+            if (!select || !container) return;
+
+            if (select.value === 'อื่น ๆ (ระบุ)') {
+                select.classList.add('hidden');
+                container.classList.remove('hidden');
+                container.innerHTML = `
+                    <div class="flex gap-2">
+                        <input type="text" id="${selectId}_otherInput" value="${customValue}" placeholder="กรุณาระบุ..." required class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 border p-2 bg-white">
+                        <button type="button" onclick="revertDynamicSelect('${selectId}', '${containerId}')" class="px-3 py-2 bg-gray-200 hover:bg-gray-300 rounded text-xs text-gray-700 whitespace-nowrap" title="กลับไปเลือกรายการหลัก">❌ ยกเลิก</button>
+                    </div>
+                `;
+            } else {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+            }
+        }
+
+        function revertDynamicSelect(selectId, containerId) {
+            var select = document.getElementById(selectId);
+            var container = document.getElementById(containerId);
+            if (select && container) {
+                select.value = '';
+                select.classList.remove('hidden');
+                container.classList.add('hidden');
+                container.innerHTML = '';
+            }
+        }
+
+        function getDynamicSelectValue(selectId, containerId) {
+            var select = document.getElementById(selectId);
+            var container = document.getElementById(containerId);
+            if (!select) return '';
+            if (select.value === 'อื่น ๆ (ระบุ)' && container && !container.classList.contains('hidden')) {
+                var input = document.getElementById(selectId + '_otherInput');
+                return input ? input.value : '';
+            }
+            return select.value;
+        }
+
+        function setDynamicSelectValue(val, selectId, containerId) {
+            var select = document.getElementById(selectId);
+            if (!select) return;
+            var opts = Array.from(select.options).map(o => o.value);
+            if (opts.includes(val) && val !== 'อื่น ๆ (ระบุ)') {
+                select.value = val;
+                revertDynamicSelect(selectId, containerId);
+            } else if (val) {
+                select.value = 'อื่น ๆ (ระบุ)';
+                handleDynamicSelect(selectId, containerId, val);
+            } else {
+                select.value = '';
+                revertDynamicSelect(selectId, containerId);
+            }
+        }
+
+        function adjustSig(type, dx, dy) {
+            try {
+                sigAdjust[type].x += dx;
+                sigAdjust[type].y += dy;
+                applySigTransform(type);
+            } catch(e){}
+        }
+
+        function adjustSigSize(type, ds) {
+            try {
+                sigAdjust[type].scale += ds;
+                if(sigAdjust[type].scale < 0.2) sigAdjust[type].scale = 0.2; 
+                if(sigAdjust[type].scale > 3) sigAdjust[type].scale = 3;     
+                applySigTransform(type);
+            } catch(e){}
+        }
+
+        function applySigTransform(type) {
+            try {
+                var imgId = type === 'app' ? 'pr_app_sig_img' : 'pr_reg_sig_img';
+                var img = document.getElementById(imgId);
+                if (img) {
+                    img.style.transformOrigin = 'bottom center';
+                    img.style.transform = `translate(${sigAdjust[type].x}px, ${sigAdjust[type].y}px) scale(${sigAdjust[type].scale})`;
+                }
+            } catch(e){}
+        }
+
+        function resetSigAdjustments() {
+            try {
+                sigAdjust = {
+                    app: { x: 0, y: 0, scale: 1 },
+                    reg: { x: 0, y: 0, scale: 1 }
+                };
+                applySigTransform('app');
+                applySigTransform('reg');
+            } catch(e){}
+        }
+
+        function updateClock() {
+            try {
+                var dateEl = document.getElementById('currentDate');
+                var timeEl = document.getElementById('currentTime');
+                if(!dateEl || !timeEl) return;
+                var now = new Date();
+                var thaiMonths = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+                var thaiDays = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+                dateEl.innerText = "วัน" + thaiDays[now.getDay()] + "ที่ " + now.getDate() + " " + thaiMonths[now.getMonth()] + " " + (now.getFullYear() + 543);
+                timeEl.innerText = (now.getHours() < 10 ? '0' : '') + now.getHours() + ":" + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes() + ":" + (now.getSeconds() < 10 ? '0' : '') + now.getSeconds() + " น.";
+            } catch(e){}
+        }
+        setInterval(updateClock, 1000);
+
+        function calculateAge() {
+            try {
+                var d = document.getElementById('dobDay').value;
+                var m = document.getElementById('dobMonth').value;
+                var y_th = document.getElementById('dobYear').value;
+
+                if (d !== "" && m !== "" && y_th && y_th.length >= 4) {
+                    var y_en = parseInt(y_th) - 543;
+                    var monthStr = (parseInt(m) + 1).toString().padStart(2, '0');
+                    var dayStr = d.padStart(2, '0');
+                    document.getElementById('dobHidden').value = y_en + '-' + monthStr + '-' + dayStr;
+
+                    var birthDate = new Date(y_en, parseInt(m), parseInt(d));
+                    var today = new Date();
+                    var age = today.getFullYear() - birthDate.getFullYear();
+                    var mDiff = today.getMonth() - birthDate.getMonth();
+                    
+                    if (mDiff < 0 || (mDiff === 0 && today.getDate() < birthDate.getDate())) { 
+                        age--; 
+                    }
+                    document.getElementById('ageInput').value = age >= 0 ? age : 0;
+                } else {
+                    document.getElementById('dobHidden').value = "";
+                    document.getElementById('ageInput').value = "";
+                }
+            } catch(e){}
+        }
+
+        try {
+            var imgUpload = document.getElementById('imageUpload');
+            if(imgUpload) {
+                imgUpload.addEventListener('change', function(e) {
+                    var file = e.target.files[0];
+                    if (file) {
+                        if(file.size > 2 * 1024 * 1024) {
+                            Swal.fire('ข้อผิดพลาด', 'ขนาดไฟล์ภาพต้องไม่เกิน 2MB', 'error');
+                            this.value = '';
+                            document.getElementById('imagePreview').classList.add('hidden');
+                            return;
+                        }
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                            var img = document.getElementById('imagePreview');
+                            img.src = e.target.result;
+                            img.classList.remove('hidden');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        } catch(e){}
+
+        function copyAddressData() {
+            try {
+                var isChecked = document.getElementById('copyAddress').checked;
+                var fields = ['no', 'moo', 'soi', 'road', 'subdist', 'dist', 'prov'];
+                for(var i = 0; i < fields.length; i++) {
+                    var f = fields[i];
+                    var h_val = document.getElementById('h_' + f).value;
+                    var c_input = document.getElementById('c_' + f);
+                    if (isChecked) {
+                        c_input.value = h_val;
+                        c_input.readOnly = true;
+                        c_input.classList.add('bg-gray-100');
+                    } else {
+                        c_input.value = '';
+                        c_input.readOnly = false;
+                        c_input.classList.remove('bg-gray-100');
+                    }
+                }
+            } catch(e){}
+        }
+
+        function copyParentData(type) {
+            try {
+                var form = document.getElementById('regisForm');
+                var prefix = "", name = "", last = "", occ = "", inc = "", rel = "";
+                
+                if (type === 'father') {
+                    prefix = getDynamicSelectValue('f_prefixSelect', 'f_prefixContainer');
+                    name = form.f_name.value;
+                    last = form.f_last.value;
+                    occ = form.f_occ.value;
+                    inc = form.f_inc.value;
+                    rel = "บิดา";
+                } else if (type === 'mother') {
+                    prefix = getDynamicSelectValue('m_prefixSelect', 'm_prefixContainer');
+                    name = form.m_name.value;
+                    last = form.m_last.value;
+                    occ = form.m_occ.value;
+                    inc = form.m_inc.value;
+                    rel = "มารดา";
+                }
+
+                setDynamicSelectValue(prefix, 'p_prefixSelect', 'p_prefixContainer');
+                form.p_name.value = name || "";
+                form.p_last.value = last || "";
+                form.p_occ.value = occ || "";
+                form.p_inc.value = inc || "";
+                form.p_rel.value = rel || "";
+            } catch(e){}
+        }
+
+        function clearParentData() {
+            try {
+                var form = document.getElementById('regisForm');
+                revertDynamicSelect('p_prefixSelect', 'p_prefixContainer');
+                form.p_name.value = "";
+                form.p_last.value = "";
+                form.p_occ.value = "";
+                form.p_inc.value = "";
+                form.p_rel.value = "";
+            } catch(e){}
+        }
+
+        function toggleDhamma() {
+            try {
+                var isChecked = document.getElementById('dhammaCheck').checked;
+                var detailsDiv = document.getElementById('dhammaDetails');
+                var nameInput = document.getElementById('dhammaName');
+                var yearInput = document.getElementById('dhammaYear');
+                if (isChecked) {
+                    detailsDiv.classList.remove('hidden');
+                    nameInput.required = true;
+                    yearInput.required = true;
+                } else {
+                    detailsDiv.classList.add('hidden');
+                    nameInput.required = false;
+                    yearInput.required = false;
+                    nameInput.value = '';
+                    yearInput.value = '';
+                }
+            } catch(e){}
+        }
+        
+        function resizeSignatureCanvas() {
+            try {
+                var canvas1 = document.getElementById('applicantPad');
+                var canvas2 = document.getElementById('registrarPad');
+                
+                function resize(canvas) {
+                    var ratio = Math.max(window.devicePixelRatio || 1, 1);
+                    canvas.width = canvas.offsetWidth * ratio;
+                    canvas.height = canvas.offsetHeight * ratio;
+                    var ctx = canvas.getContext("2d");
+                    ctx.scale(ratio, ratio);
+                    ctx.fillStyle = "rgb(255, 255, 255)";
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
+                
+                if(canvas1 && canvas1.offsetWidth > 0) {
+                    var data1 = applicantSignaturePad ? applicantSignaturePad.toData() : null;
+                    resize(canvas1);
+                    if(!applicantSignaturePad) {
+                        applicantSignaturePad = new SignaturePad(canvas1, {
+                            backgroundColor: 'rgb(255, 255, 255)',
+                            penColor: 'rgb(30, 58, 138)'
+                        });
+                    }
+                    if(data1) applicantSignaturePad.fromData(data1);
+                }
+                
+                if(canvas2 && canvas2.offsetWidth > 0) {
+                    var data2 = registrarSignaturePad ? registrarSignaturePad.toData() : null;
+                    resize(canvas2);
+                    if(!registrarSignaturePad) {
+                        registrarSignaturePad = new SignaturePad(canvas2, {
+                            backgroundColor: 'rgb(255, 255, 255)',
+                            penColor: 'rgb(30, 58, 138)'
+                        });
+                    }
+                    if(data2) registrarSignaturePad.fromData(data2);
+                }
+            } catch(e){}
+        }
+
+        function switchTab(tabId) {
+            try {
+                document.getElementById('formTab').classList.add('hidden');
+                document.getElementById('dashboardTab').classList.add('hidden');
+                document.getElementById('printArea').classList.add('hidden');
+                
+                var target = document.getElementById(tabId);
+                if(target) target.classList.remove('hidden');
+
+                var btnForm = document.getElementById('btnFormTab');
+                var btnDash = document.getElementById('btnDashboardTab');
+                if(btnForm) btnForm.classList.remove('bg-blue-800', 'font-semibold');
+                if(btnDash) btnDash.classList.remove('bg-blue-800', 'font-semibold');
+
+                if(tabId === 'formTab') {
+                    if(btnForm) btnForm.classList.add('bg-blue-800', 'font-semibold');
+                    setTimeout(resizeSignatureCanvas, 100);
+                }
+                
+                if(tabId === 'dashboardTab' && btnDash) {
+                    btnDash.classList.add('bg-blue-800', 'font-semibold');
+                    if(allData.length === 0 && !isAppFetched) fetchData();
+                }
+            } catch(err) {}
+        }
+        
+        window.addEventListener("resize", function() {
+            if(!document.getElementById('formTab').classList.contains('hidden')) {
+                resizeSignatureCanvas();
+            }
+        });
+
+        function cancelEditMode() {
+            resetForm();
+            switchTab('dashboardTab');
+        }
+
+        function updateSummaryCards() {
+            let counts = {
+                total: filteredData.length,
+                level1: 0,
+                level2: 0,
+                level3: 0,
+                center1: 0,
+                center2: 0,
+                center3: 0
+            };
+
+            filteredData.forEach(item => {
+                if(item.level === "ประถมศึกษา") counts.level1++;
+                if(item.level === "มัธยมศึกษาตอนต้น") counts.level2++;
+                if(item.level === "มัธยมศึกษาตอนปลาย") counts.level3++;
+
+                if(item.fullData && item.fullData[66]) {
+                    let center = item.fullData[66];
+                    if(center === "โซ่") counts.center1++;
+                    if(center === "คำแก้ว") counts.center2++;
+                    if(center === "เหล่าทอง") counts.center3++;
+                    if(center === "บัวตูม") counts.center4++;
+                    if(center === "หนองพันทา") counts.center5++;
+                    if(center === "ถ้ำเจริญ") counts.center6++;
+                    if(center === "ศรีชมภู") counts.center7++;
+                    if(center === "ศูนย์การเรียนรู้ชุมชนบ้านศรีอุบล") counts.center8++;
+                    if(center === "ศูนย์การเรียนรู้ชุมชนบ้านสามแยกศรีชมภู") counts.center9++;
+                    if(center === "ศูนย์การเรียนรู้ชุมชนบ้านโคกงาม") counts.center10++;
+                }
+            });
+
+            document.getElementById('countTotal').innerText = counts.total;
+            document.getElementById('countL1').innerText = counts.level1;
+            document.getElementById('countL2').innerText = counts.level2;
+            document.getElementById('countL3').innerText = counts.level3;
+            document.getElementById('countL4').innerText = counts.level4;
+            document.getElementById('countL5').innerText = counts.level5;
+            document.getElementById('countL6').innerText = counts.level6;
+            document.getElementById('countC7').innerText = counts.center7;
+            document.getElementById('countC8').innerText = counts.center8;
+            document.getElementById('countC9').innerText = counts.center9;
+            document.getElementById('countC10').innerText = counts.center10;
+        }
+
+        function fetchData() {
+            var tbody = document.getElementById('tableBody');
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-10"><div class="inline-flex flex-col items-center"><svg class="animate-spin h-8 w-8 text-blue-600 mb-3" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span class="text-blue-700 font-bold bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">กำลังดึงข้อมูล...</span></div></td></tr>';
+            }
+            
+            if (typeof google === 'undefined' || typeof google.script === 'undefined') {
+                if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-red-500 font-bold bg-red-50 border-y border-red-200">กรุณาเปิดใช้งานผ่าน Google Apps Script</td></tr>';
+                return;
+            }
+
+            try {
+                google.script.run
+                    .withSuccessHandler(function(responseString) {
+                        isAppFetched = true;
+                        try {
+                            if (!responseString) {
+                                if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-gray-500 font-bold">ไม่ได้รับข้อมูลจากเซิร์ฟเวอร์</td></tr>';
+                                return;
+                            }
+                            var data = typeof responseString === 'string' ? JSON.parse(responseString) : responseString;
+                            if (data && data.error) {
+                                if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-red-600 font-bold bg-red-50 border-y border-red-200">❌ เกิดข้อผิดพลาด: ' + data.error + '</td></tr>';
+                                return;
+                            }
+                            allData = Array.isArray(data) ? data : [];
+                            
+                            if (allData.length === 0) {
+                                if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-gray-500">ยังไม่มีข้อมูลผู้สมัครในระบบ</td></tr>';
+                                filteredData = [];
+                                updateSummaryCards(); 
+                            } else {
+                                filterTable(); 
+                            }
+                        } catch (renderError) {
+                            if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-red-600 font-bold bg-red-50">❌ ผิดพลาดการประมวลผล: ' + renderError.message + '</td></tr>';
+                        }
+                    })
+                    .withFailureHandler(function(error) {
+                        if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-red-600 font-bold bg-red-50">❌ การเชื่อมต่อล้มเหลว: ' + error.message + '</td></tr>';
+                    })
+                    .getTableData();
+            } catch(e) {
+                if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-red-600 font-bold bg-red-50">❌ ระบบทำงานผิดพลาด: ' + e.message + '</td></tr>';
+            }
+        }
+
+        // อัปเดตฟังก์ชัน filterTable ให้รองรับตัวกรองเพศ (genderFilter)
+        function filterTable() {
+            try {
+                var searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                var levelFilter = document.getElementById('levelFilter').value;
+                var genderFilter = document.getElementById('genderFilter').value;
+                var centerFilter = document.getElementById('centerFilter').value; 
+                var dateFilter = document.getElementById('dateFilter').value; 
+
+                var filterDateGregorian = "";
+                var filterDateBuddhist = "";
+                if (dateFilter) {
+                    var parts = dateFilter.split('-');
+                    var y = parseInt(parts[0]);
+                    var m = parts[1];
+                    var d = parts[2];
+                    filterDateGregorian = d + "/" + m + "/" + y;                
+                    filterDateBuddhist = d + "/" + m + "/" + (y + 543);        
+                }
+
+                filteredData = allData.filter(function(item) {
+                    var nameMatch = (item.fullName || "").toLowerCase().indexOf(searchTerm) !== -1;
+                    var levelMatch = (levelFilter === "" || item.level === levelFilter);
+                    
+                    var itemGender = (item.fullData && item.fullData[4]) ? item.fullData[4] : "";
+                    var genderMatch = (genderFilter === "" || itemGender === genderFilter);
+                    
+                    var itemCenter = (item.fullData && item.fullData[66]) ? item.fullData[66] : "";
+                    var centerMatch = (centerFilter === "" || itemCenter === centerFilter); 
+
+                    var dateMatch = true;
+                    if (filterDateGregorian !== "") {
+                        var itemDate = item.timestamp || "";
+                        dateMatch = itemDate.startsWith(filterDateGregorian) || itemDate.startsWith(filterDateBuddhist);
+                    }
+
+                    return nameMatch && levelMatch && genderMatch && centerMatch && dateMatch;
+                });
+                currentPage = 1;
+                updateSummaryCards(); 
+                renderTable();        
+            } catch(e){}
+        }
+
+        function getThumbnailUrl(originalUrl) {
+            if (!originalUrl || typeof originalUrl !== 'string') return "";
+            try {
+                if (originalUrl.indexOf('drive.google.com') !== -1) {
+                    var match = originalUrl.match(/id=([a-zA-Z0-9_-]+)/) || originalUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                    if (match && match[1]) {
+                        return "https://drive.google.com/thumbnail?id=" + match[1] + "&sz=w300";
+                    }
+                }
+                return originalUrl;
+            } catch(e) { return ""; }
+        }
+
+        function renderTable() {
+            var tbody = document.getElementById('tableBody');
+            if(!tbody) return;
+            
+            try {
+                tbody.innerHTML = '';
+                if (!filteredData || filteredData.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-10 text-gray-500 font-bold bg-gray-50">ไม่พบข้อมูลผู้สมัคร</td></tr>';
+                    document.getElementById('pageInfo').innerText = '0-0';
+                    document.getElementById('totalItems').innerText = '0';
+                    return;
+                }
+
+                var startIndex = (currentPage - 1) * itemsPerPage;
+                var endIndex = Math.min(startIndex + itemsPerPage, filteredData.length);
+                var currentItems = filteredData.slice(startIndex, endIndex);
+                
+                for(var i = 0; i < currentItems.length; i++) {
+                    var item = currentItems[i];
+                    var realIndex = startIndex + i;
+                    var tr = document.createElement('tr');
+                    tr.className = i % 2 === 0 ? 'bg-white hover:bg-blue-50 transition-colors' : 'bg-gray-50 hover:bg-blue-50 transition-colors';
+                    
+                    var rawImgUrl = "";
+                    if (item.fullData && item.fullData.length > 68) rawImgUrl = item.fullData[68];
+                    var thumbUrl = getThumbnailUrl(rawImgUrl);
+
+                    var tdImg = document.createElement('td');
+                    tdImg.className = "px-4 py-2 text-center whitespace-nowrap";
+                    if (thumbUrl) {
+                        var img = document.createElement('img');
+                        img.src = thumbUrl;
+                        img.className = "w-10 h-12 object-cover rounded shadow border border-gray-300 mx-auto bg-white";
+                        img.onerror = (function(node) {
+                            return function() {
+                                node.innerHTML = '<div class="w-10 h-12 bg-gray-200 rounded flex items-center justify-center text-[10px] text-gray-500 mx-auto border">ไม่มีรูป</div>';
+                            };
+                        })(tdImg);
+                        tdImg.appendChild(img);
+                    } else {
+                        tdImg.innerHTML = '<div class="w-10 h-12 bg-gray-200 rounded flex items-center justify-center text-[10px] text-gray-500 mx-auto border">ไม่มีรูป</div>';
+                    }
+                    tr.appendChild(tdImg);
+
+                    var tdName = document.createElement('td');
+                    tdName.className = "px-6 py-4 whitespace-nowrap font-medium text-gray-900";
+                    tdName.innerText = item.fullName || '-';
+                    tr.appendChild(tdName);
+
+                    var tdLevel = document.createElement('td');
+                    tdLevel.className = "px-6 py-4 whitespace-nowrap";
+                    var spanLevel = document.createElement('span');
+                    spanLevel.className = "px-2.5 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-blue-100 text-blue-800 border border-blue-200";
+                    spanLevel.innerText = item.level || '-';
+                    tdLevel.appendChild(spanLevel);
+                    tr.appendChild(tdLevel);
+                    
+                    var tdCenter = document.createElement('td');
+                    tdCenter.className = "px-6 py-4 whitespace-nowrap text-gray-700 text-sm";
+                    tdCenter.innerText = (item.fullData && item.fullData[66]) ? item.fullData[66] : '-';
+                    tr.appendChild(tdCenter);
+
+                    var tdDate = document.createElement('td');
+                    tdDate.className = "px-6 py-4 whitespace-nowrap text-gray-600 text-sm";
+                    tdDate.innerText = item.timestamp || '-';
+                    tr.appendChild(tdDate);
+
+                    var tdAction = document.createElement('td');
+                    tdAction.className = "px-6 py-4 whitespace-nowrap text-center";
+                    
+                    var printBtn = document.createElement('button');
+                    printBtn.className = "text-blue-600 hover:text-blue-900 hover:bg-blue-200 mx-1 px-3 py-1.5 bg-blue-100 rounded-md text-xs font-bold shadow-sm transition";
+                    printBtn.innerText = "🖨️ พิมพ์";
+                    printBtn.onclick = (function(idx) {
+                        return function() { viewPrintData(idx); };
+                    })(realIndex);
+                    tdAction.appendChild(printBtn);
+
+                    if (isAdmin) {
+                        var editBtn = document.createElement('button');
+                        editBtn.className = "text-yellow-600 hover:text-yellow-900 hover:bg-yellow-200 mx-1 px-3 py-1.5 bg-yellow-100 rounded-md text-xs shadow-sm transition font-bold";
+                        editBtn.innerText = "✏️ แก้ไข";
+                        editBtn.onclick = (function(idx) {
+                            return function() { editData(idx); };
+                        })(realIndex);
+                        tdAction.appendChild(editBtn);
+
+                        var delBtn = document.createElement('button');
+                        delBtn.className = "text-red-600 hover:text-red-900 hover:bg-red-200 mx-1 px-3 py-1.5 bg-red-100 rounded-md text-xs shadow-sm transition";
+                        delBtn.innerText = "🗑️ ลบ";
+                        delBtn.onclick = (function(idVal) {
+                            return function() { deleteData(idVal); };
+                        })(item.id);
+                        tdAction.appendChild(delBtn);
+                    }
+
+                    tr.appendChild(tdAction);
+                    tbody.appendChild(tr);
+                }
+
+                var pageInfoEl = document.getElementById('pageInfo');
+                if(pageInfoEl) pageInfoEl.innerText = (startIndex + 1) + '-' + endIndex;
+                document.getElementById('totalItems').innerText = filteredData.length;
+                document.getElementById('btnPrev').disabled = currentPage === 1;
+                document.getElementById('btnNext').disabled = endIndex >= filteredData.length;
+            } catch(e) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-red-600 font-bold bg-red-50">❌ ตารางแสดงผลผิดพลาด: ' + e.message + '</td></tr>';
+            }
+        }
+
+        function prevPage() { if (currentPage > 1) { currentPage--; renderTable(); } }
+        function nextPage() { if ((currentPage * itemsPerPage) < filteredData.length) { currentPage++; renderTable(); } }
+
+        function getBase64(file) {
+            return new Promise(function(resolve, reject) {
+                var reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = function() { resolve(reader.result); };
+                reader.onerror = function(error) { reject(error); };
+            });
+        }
+        
+        function resetForm() {
+            document.getElementById('regisForm').reset();
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('ageInput').value = '';
+            
+            document.getElementById('editId').value = '';
+            document.getElementById('existingImageUrl').value = '';
+            document.getElementById('existingAppSigUrl').value = '';
+            document.getElementById('existingRegSigUrl').value = '';
+            
+            document.getElementById('formTitle').innerText = 'แบบฟอร์มขึ้นทะเบียนผู้เรียน';
+            var submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = 'บันทึกข้อมูล';
+            submitBtn.className = 'px-8 py-2 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition flex items-center';
+            document.getElementById('imageUpload').required = true;
+            
+            var warn = document.getElementById('editWarningText');
+            if(warn) warn.style.display = 'none';
+            
+            document.getElementById('btnCancelEdit').classList.add('hidden');
+            document.getElementById('missingDocOtherText').disabled = true;
+
+            revertDynamicSelect('prefixSelect', 'prefixContainer');
+            revertDynamicSelect('religionSelect', 'religionContainer');
+            revertDynamicSelect('nationalitySelect', 'nationalityContainer');
+            revertDynamicSelect('f_prefixSelect', 'f_prefixContainer');
+            revertDynamicSelect('m_prefixSelect', 'm_prefixContainer');
+            revertDynamicSelect('p_prefixSelect', 'p_prefixContainer');
+
+            if(applicantSignaturePad) applicantSignaturePad.clear();
+            if(registrarSignaturePad) registrarSignaturePad.clear();
+            
+            switchSigMode('app', 'draw');
+            switchSigMode('reg', 'draw');
+            uploadedApplicantBase64 = "";
+            uploadedRegistrarBase64 = "";
+            document.getElementById('applicantImagePreview').classList.add('hidden');
+            document.getElementById('registrarImagePreview').classList.add('hidden');
+            document.getElementById('applicantUpload').value = '';
+            document.getElementById('registrarUpload').value = '';
+            
+            if(window.resetSigAdjustments) resetSigAdjustments();
+        }
+
+        function editData(index) {
+            var item = filteredData[index];
+            if(!item) return;
+            var r = item.fullData;
+
+            switchTab('formTab');
+            
+            document.getElementById('formTitle').innerText = 'แก้ไขข้อมูลผู้เรียน: ' + (item.fullName || '');
+            var submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = '💾 บันทึกการแก้ไข';
+            submitBtn.className = 'px-8 py-2 bg-yellow-600 hover:bg-yellow-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition flex items-center';
+            
+            document.getElementById('btnCancelEdit').classList.remove('hidden');
+            
+            var form = document.getElementById('regisForm');
+            
+            document.getElementById('editId').value = item.id;
+            document.getElementById('existingImageUrl').value = r[68] || '';
+            document.getElementById('existingAppSigUrl').value = r[71] || '';
+            document.getElementById('existingRegSigUrl').value = r[72] || '';
+            
+            document.getElementById('imageUpload').required = false;
+            
+            if (!document.getElementById('editWarningText')) {
+                var warn = document.createElement('div');
+                warn.id = 'editWarningText';
+                warn.className = 'text-xs text-yellow-600 font-bold mt-2';
+                warn.innerText = '⚠️ คุณอยู่ในโหมดแก้ไข (หากไม่อัปโหลดรูปภาพหรือเซ็นลายเซ็นใหม่ ระบบจะใช้ข้อมูลเดิมอัตโนมัติ)';
+                document.getElementById('imageUpload').parentNode.appendChild(warn);
+            } else {
+                document.getElementById('editWarningText').style.display = 'block';
+            }
+
+            form.level.value = r[2] || '';
+            form.learningCenter.value = r[66] || '';
+            form.transferStatus.value = r[69] || '';
+            form.idCard.value = r[3] || '';
+            form.gender.value = r[4] || '';
+            
+            setDynamicSelectValue(r[5] || '', 'prefixSelect', 'prefixContainer');
+            
+            form.firstName.value = r[6] || ''; form.lastName.value = r[7] || '';
+            setDynamicSelectValue(r[8] || '', 'religionSelect', 'religionContainer');
+            setDynamicSelectValue(r[9] || '', 'nationalitySelect', 'nationalityContainer');
+            form.occupation.value = r[10] || '';
+            form.disability.value = r[11] || '';
+            
+            if (r[12]) {
+                var parts = r[12].split('-');
+                if(parts.length === 3) {
+                    document.getElementById('dobYear').value = parseInt(parts[0]) + 543;
+                    document.getElementById('dobMonth').value = parseInt(parts[1]) - 1;
+                    document.getElementById('dobDay').value = parseInt(parts[2]).toString();
+                    calculateAge();
+                }
+            }
+            
+            form.disadvantaged.value = r[14] || ''; form.height.value = r[15] || ''; form.weight.value = r[16] || ''; form.talent.value = r[17] || '';
+            
+            form.h_no.value = r[18] || ''; form.h_moo.value = r[19] || ''; form.h_soi.value = r[20] || ''; form.h_road.value = r[21] || ''; form.h_prov.value = r[22] || ''; form.h_dist.value = r[23] || ''; form.h_subdist.value = r[24] || '';
+            form.c_no.value = r[25] || ''; form.c_moo.value = r[26] || ''; form.c_soi.value = r[27] || ''; form.c_road.value = r[28] || ''; form.c_prov.value = r[29] || ''; form.c_dist.value = r[30] || ''; form.c_subdist.value = r[31] || '';
+            
+            var isSame = (r[18] === r[25] && r[19] === r[26] && r[24] === r[31] && r[25] !== "");
+            document.getElementById('copyAddress').checked = isSame;
+            if(isSame) copyAddressData();
+
+            form.phone.value = r[32] || ''; form.email.value = r[33] || ''; form.line.value = r[34] || '';
+            form.siblings.value = r[35] || ''; form.siblingsStudy.value = r[36] || '';
+            
+            setDynamicSelectValue(r[37] || '', 'f_prefixSelect', 'f_prefixContainer');
+            form.f_name.value = r[38] || ''; form.f_last.value = r[39] || ''; form.f_occ.value = r[40] || ''; 
+            form.f_inc.value = r[41] || ''; formatCurrencyInput(form.f_inc);
+            
+            setDynamicSelectValue(r[42] || '', 'm_prefixSelect', 'm_prefixContainer');
+            form.m_name.value = r[43] || ''; form.m_last.value = r[44] || ''; form.m_occ.value = r[45] || ''; 
+            form.m_inc.value = r[46] || ''; formatCurrencyInput(form.m_inc);
+            
+            setDynamicSelectValue(r[47] || '', 'p_prefixSelect', 'p_prefixContainer');
+            form.p_name.value = r[48] || ''; form.p_last.value = r[49] || ''; form.p_rel.value = r[50] || ''; form.p_occ.value = r[51] || ''; 
+            form.p_inc.value = r[52] || ''; formatCurrencyInput(form.p_inc);
+
+            document.getElementById('dhammaCheck').checked = (r[53] === 'ใช่');
+            toggleDhamma();
+            form.dhammaName.value = r[54] || ''; form.dhammaYear.value = r[55] || '';
+            
+            form.oldEdu.value = r[56] || ''; form.oldGradYear.value = r[57] || ''; form.oldSchName.value = r[58] || '';
+            form.s_no.value = r[59] || ''; form.s_moo.value = r[60] || ''; form.s_soi.value = r[61] || ''; form.s_road.value = r[62] || ''; form.s_prov.value = r[63] || ''; form.s_dist.value = r[64] || ''; form.s_subdist.value = r[65] || '';
+            
+            var docs = r[67] || "";
+            var docsCheckboxes = form.querySelectorAll('input[name="docs"]');
+            docsCheckboxes.forEach(cb => { cb.checked = docs.includes(cb.value); });
+            
+            form.registrarName.value = r[70] || '';
+            
+            form.missingDocsDate.value = r[73] || '';
+            var mdocs = r[74] || "";
+            var mdocsCheckboxes = form.querySelectorAll('input[name="missingDocs"]');
+            mdocsCheckboxes.forEach(cb => { cb.checked = mdocs.includes(cb.value); });
+            form.missingDocOtherText.value = r[75] || '';
+            document.getElementById('missingDocOtherText').disabled = !mdocs.includes('อื่นๆ');
+            
+            var thumbUrl = getThumbnailUrl(r[68] || '');
+            var imgPreview = document.getElementById('imagePreview');
+            if(thumbUrl) {
+                imgPreview.src = thumbUrl;
+                imgPreview.classList.remove('hidden');
+            } else {
+                imgPreview.classList.add('hidden');
+            }
+            
+            if(applicantSignaturePad) applicantSignaturePad.clear();
+            if(registrarSignaturePad) registrarSignaturePad.clear();
+            
+            switchSigMode('app', 'draw');
+            switchSigMode('reg', 'draw');
+            uploadedApplicantBase64 = "";
+            uploadedRegistrarBase64 = "";
+            document.getElementById('applicantImagePreview').classList.add('hidden');
+            document.getElementById('registrarImagePreview').classList.add('hidden');
+            document.getElementById('applicantUpload').value = '';
+            document.getElementById('registrarUpload').value = '';
+            
+            if(window.resetSigAdjustments) resetSigAdjustments();
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            
+            var editId = document.getElementById('editId').value;
+            var exAppSig = document.getElementById('existingAppSigUrl').value;
+            var exRegSig = document.getElementById('existingRegSigUrl').value;
+
+            // ตรวจสอบลายเซ็นผู้สมัคร
+            if(!editId || (editId && !exAppSig)) {
+                if (appSigMode === 'draw') {
+                    if(applicantSignaturePad && applicantSignaturePad.isEmpty()) {
+                        Swal.fire('แจ้งเตือน', 'กรุณาลงลายมือชื่อผู้สมัคร', 'warning');
+                        return;
+                    }
+                } else {
+                    if(!uploadedApplicantBase64) {
+                        Swal.fire('แจ้งเตือน', 'กรุณาอัปโหลดภาพลายมือชื่อผู้สมัคร', 'warning');
+                        return;
+                    }
+                }
+            }
+            
+            // ตรวจสอบลายเซ็นผู้รับสมัคร
+            if(!editId || (editId && !exRegSig)) {
+                if (regSigMode === 'draw') {
+                    if(registrarSignaturePad && registrarSignaturePad.isEmpty()) {
+                        Swal.fire('แจ้งเตือน', 'กรุณาลงลายมือชื่อผู้รับสมัคร', 'warning');
+                        return;
+                    }
+                } else {
+                    if(!uploadedRegistrarBase64) {
+                        Swal.fire('แจ้งเตือน', 'กรุณาอัปโหลดภาพลายมือชื่อผู้รับสมัคร', 'warning');
+                        return;
+                    }
+                }
+            }
+            
+            try {
+                var form = document.getElementById('regisForm');
+                var formData = new FormData(form);
+                var payload = {};
+                formData.forEach(function(value, key){ payload[key] = value; });
+                
+                payload.prefix = getDynamicSelectValue('prefixSelect', 'prefixContainer');
+                payload.religion = getDynamicSelectValue('religionSelect', 'religionContainer');
+                payload.nationality = getDynamicSelectValue('nationalitySelect', 'nationalityContainer');
+                payload.f_prefix = getDynamicSelectValue('f_prefixSelect', 'f_prefixContainer');
+                payload.m_prefix = getDynamicSelectValue('m_prefixSelect', 'm_prefixContainer');
+                payload.p_prefix = getDynamicSelectValue('p_prefixSelect', 'p_prefixContainer');
+                
+                var docsCheckboxes = form.querySelectorAll('input[name="docs"]:checked');
+                var docsArr = [];
+                for(var i=0; i<docsCheckboxes.length; i++) docsArr.push(docsCheckboxes[i].value);
+                payload.docs = docsArr;
+                payload.dhammaCheck = document.getElementById('dhammaCheck').checked;
+                
+                var mDocsCheckboxes = form.querySelectorAll('input[name="missingDocs"]:checked');
+                var mDocsArr = [];
+                for(var i=0; i<mDocsCheckboxes.length; i++) mDocsArr.push(mDocsCheckboxes[i].value);
+                payload.missingDocs = mDocsArr;
+                payload.missingDocsDate = form.missingDocsDate.value;
+                payload.missingDocOtherText = form.missingDocOtherText.value;
+                
+                if (editId) {
+                    payload.id = editId;
+                    payload.existingImageUrl = document.getElementById('existingImageUrl').value;
+                    payload.existingAppSigUrl = exAppSig;
+                    payload.existingRegSigUrl = exRegSig;
+                }
+
+                // ฟังก์ชันบังคับวาดลายเซ็นลงบนพื้นหลังสีขาวทึบก่อนส่งออก (ป้องกัน Google Drive แปลงเป็นสีดำ 100%)
+                function exportWhiteBgSignature(pad) {
+                    if (!pad || pad.isEmpty()) return "";
+                    var origCanvas = pad.canvas;
+                    var tempCanvas = document.createElement('canvas');
+                    tempCanvas.width = origCanvas.width;
+                    tempCanvas.height = origCanvas.height;
+                    var tCtx = tempCanvas.getContext('2d');
+                    
+                    tCtx.fillStyle = '#FFFFFF';
+                    tCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+                    tCtx.drawImage(origCanvas, 0, 0);
+                    
+                    return tempCanvas.toDataURL("image/png");
+                }
+
+                if (appSigMode === 'draw') {
+                    payload.applicantSignature = (applicantSignaturePad && !applicantSignaturePad.isEmpty()) ? exportWhiteBgSignature(applicantSignaturePad) : "";
+                } else {
+                    payload.applicantSignature = uploadedApplicantBase64;
+                }
+
+                if (regSigMode === 'draw') {
+                    payload.registrarSignature = (registrarSignaturePad && !registrarSignaturePad.isEmpty()) ? exportWhiteBgSignature(registrarSignaturePad) : "";
+                } else {
+                    payload.registrarSignature = uploadedRegistrarBase64;
+                }
+                
+                var fileInput = document.getElementById('imageUpload');
+                if (fileInput.files.length > 0) {
+                    var spinner = document.getElementById('loadingSpinner');
+                    var loadText = document.getElementById('loadingText');
+                    if(spinner) spinner.style.display = 'flex';
+                    if(loadText) loadText.innerText = 'กำลังอัปโหลดรูปภาพและบันทึกข้อมูล (อาจใช้เวลาสักครู่)...';
+                    try {
+                        payload.imageBase64 = await getBase64(fileInput.files[0]);
+                    } catch (err) {
+                        if(spinner) spinner.style.display = 'none';
+                        Swal.fire('ข้อผิดพลาด', 'ไม่สามารถอ่านไฟล์ภาพได้', 'error');
+                        return;
+                    }
+                } else if (!editId) {
+                    Swal.fire('แจ้งเตือน', 'กรุณาอัปโหลดภาพถ่าย', 'warning');
+                    return;
+                } else {
+                    payload.imageBase64 = ""; 
+                }
+
+                if (typeof google === 'undefined') {
+                    var spinner = document.getElementById('loadingSpinner');
+                    if(spinner) spinner.style.display = 'none';
+                    Swal.fire('จำลองการทำงาน', 'ข้อมูลจะถูกส่งเมื่อใช้งานบน Google App Script จริง', 'info');
+                    return;
+                }
+
+                var payloadString = JSON.stringify(payload);
+                google.script.run
+                    .withSuccessHandler(function(resString) {
+                        var spinner = document.getElementById('loadingSpinner');
+                        if(spinner) spinner.style.display = 'none';
+                        try {
+                            var res = typeof resString === 'string' ? JSON.parse(resString) : resString;
+                            if(res && res.status === 'success') {
+                                Swal.fire({ title: 'สำเร็จ!', text: 'บันทึกข้อมูลเรียบร้อยแล้ว', icon: 'success', confirmButtonColor: '#1e3a8a' }).then(function() {
+                                    resetForm();
+                                    switchTab('dashboardTab');
+                                    fetchData();
+                                });
+                            } else {
+                                Swal.fire('ข้อผิดพลาด', res ? res.message : 'เกิดข้อผิดพลาดไม่ทราบสาเหตุ', 'error');
+                            }
+                        } catch(jsonErr) {
+                            Swal.fire('ข้อผิดพลาด', 'ได้รับข้อมูลตอบกลับผิดปกติ', 'error');
+                        }
+                    })
+                    .withFailureHandler(function(err) {
+                        var spinner = document.getElementById('loadingSpinner');
+                        if(spinner) spinner.style.display = 'none';
+                        Swal.fire('เกิดข้อผิดพลาดในการเชื่อมต่อ', err.message, 'error');
+                    })
+                    .saveStudentData(payloadString);
+            } catch(err) {
+                var spinner = document.getElementById('loadingSpinner');
+                if(spinner) spinner.style.display = 'none';
+                Swal.fire('ข้อผิดพลาดทางเทคนิค', err.toString(), 'error');
+            }
+        }
+
+        function loginAdmin() {
+            try {
+                var pass = document.getElementById('adminPassword').value;
+                if (pass === '1238030000') {
+                    isAdmin = true;
+                    document.getElementById('loginArea').classList.add('hidden');
+                    document.getElementById('adminArea').classList.remove('hidden');
+                    document.getElementById('adminPassword').value = '';
+                    Swal.fire({ toast: true, position: 'top-end', showConfirmButton: false, timer: 2000, icon: 'success', title: 'เข้าสู่ระบบเจ้าหน้าที่แล้ว' });
+                    renderTable();
+                } else {
+                    Swal.fire('ข้อผิดพลาด', 'รหัสผ่านไม่ถูกต้อง', 'error');
+                }
+            } catch(e){}
+        }
+
+        function logoutAdmin() {
+            try {
+                isAdmin = false;
+                document.getElementById('loginArea').classList.remove('hidden');
+                document.getElementById('adminArea').classList.add('hidden');
+                Swal.fire({ toast: true, position: 'top-end', showConfirmButton: false, timer: 2000, icon: 'info', title: 'ออกจากระบบแล้ว' });
+                renderTable();
+            } catch(e){}
+        }
+
+        function deleteData(id) {
+            Swal.fire({ title: 'ยืนยันการลบ?', text: "ข้อมูลนี้จะถูกลบออกจากระบบถาวร", icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33', cancelButtonColor: '#3085d6', confirmButtonText: 'ใช่, ลบเลย!', cancelButtonText: 'ยกเลิก' }).then(function(result) {
+                if (result.isConfirmed) {
+                    var spinner = document.getElementById('loadingSpinner');
+                    var loadText = document.getElementById('loadingText');
+                    if(spinner) spinner.style.display = 'flex';
+                    if(loadText) loadText.innerText = 'กำลังลบข้อมูล...';
+                    
+                    if (typeof google !== 'undefined') {
+                        var payloadString = JSON.stringify({id: id, password: '1238030000'});
+                        google.script.run
+                            .withSuccessHandler(function(resString) {
+                                var spinner = document.getElementById('loadingSpinner');
+                                if(spinner) spinner.style.display = 'none';
+                                try {
+                                    var res = typeof resString === 'string' ? JSON.parse(resString) : resString;
+                                    if(res && res.status === 'success') {
+                                        fetchData();
+                                        Swal.fire('ลบแล้ว!', 'ข้อมูลถูกลบเรียบร้อย', 'success');
+                                    } else {
+                                        Swal.fire('ผิดพลาด', res ? res.message : 'ไม่สามารถลบได้', 'error');
+                                    }
+                                } catch (e) {
+                                    Swal.fire('ผิดพลาด', e.message, 'error');
+                                }
+                            })
+                            .withFailureHandler(function(err){
+                                var spinner = document.getElementById('loadingSpinner');
+                                if(spinner) spinner.style.display = 'none';
+                                Swal.fire('เชื่อมต่อล้มเหลว', err.message, 'error');
+                            })
+                            .deleteStudentData(payloadString);
+                    }
+                }
+            });
+        }
+
+        function viewPrintData(index) {
+            try {
+                var item = filteredData[index];
+                if(!item) return;
+                var r = item.fullData;
+
+                resetSigAdjustments();
+
+                var el = function(id, val) { var e = document.getElementById(id); if(e) e.innerText = val || '-'; };
+                var check = function(id, condition) { var e = document.getElementById(id); if(e) { if(condition) e.classList.add('checked'); else e.classList.remove('checked'); } };
+
+                var idcard = r[3] || '';
+                if(idcard.length === 13) {
+                    idcard = idcard[0] + '-' + idcard.substring(1,5) + '-' + idcard.substring(5,10) + '-' + idcard.substring(10,12) + '-' + idcard[12];
+                }
+                el('pr_idcard', idcard);
+                el('pr_level', r[2]);
+                el('pr_transfer', r[69] || ''); 
+                
+                check('pr_gender_m', r[4] === 'ชาย');
+                check('pr_gender_f', r[4] === 'หญิง');
+                el('pr_prefix', r[5]);
+                el('pr_fname', r[6]);
+                el('pr_lname', r[7]);
+                el('pr_religion', r[8]);
+                el('pr_nat', r[9]);
+                el('pr_occ', r[10]);
+
+                check('pr_dis_no', r[11] === 'ไม่พิการ' || !r[11]);
+                check('pr_dis_yes', r[11] !== 'ไม่พิการ' && r[11]);
+                el('pr_dis_text', r[11] !== 'ไม่พิการ' ? r[11] : '');
+                
+                var dob = r[12] || '';
+                if (dob) {
+                    try {
+                        var d = new Date(dob);
+                        if (!isNaN(d.getTime())) {
+                            var thMonths = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+                            dob = d.getDate() + ' ' + thMonths[d.getMonth()] + ' ' + (d.getFullYear() + 543);
+                        }
+                    } catch(e){}
+                }
+                el('pr_dob', dob);
+                el('pr_age', r[13]);
+                
+                check('pr_disadv_no', r[14] === 'ไม่ด้อยโอกาส' || !r[14]);
+                check('pr_disadv_yes', r[14] !== 'ไม่ด้อยโอกาส' && r[14]);
+                el('pr_disadv_text', r[14] !== 'ไม่ด้อยโอกาส' ? r[14] : '');
+                
+                el('pr_height', r[15]);
+                el('pr_weight', r[16]);
+                el('pr_talent', r[17]);
+
+                el('pr_h_no', r[18]); el('pr_h_moo', r[19]); el('pr_h_soi', r[20]); el('pr_h_road', r[21]); el('pr_h_prov', r[22]); el('pr_h_dist', r[23]); el('pr_h_sub', r[24]);
+                
+                var isSame = (r[18] === r[25] && r[19] === r[26] && r[24] === r[31] && r[25] !== "");
+                check('pr_c_same', isSame);
+                el('pr_c_no', r[25]); el('pr_c_moo', r[26]); el('pr_c_soi', r[27]); el('pr_c_road', r[28]); el('pr_c_prov', r[29]); el('pr_c_dist', r[30]); el('pr_c_sub', r[31]);
+                el('pr_phone', r[32]); el('pr_email', r[33]); el('pr_line', r[34]);
+                
+                el('pr_sib', r[35]); el('pr_sib_s', r[36]);
+                el('pr_f_prefix', r[37]); el('pr_f_fname', r[38]); el('pr_f_lname', r[39]); el('pr_f_occ', r[40]); 
+                el('pr_f_inc', r[41] ? Number(r[41].toString().replace(/,/g, '')).toLocaleString('en-US') : '-');
+                
+                el('pr_m_prefix', r[42]); el('pr_m_fname', r[43]); el('pr_m_lname', r[44]); el('pr_m_occ', r[45]); 
+                el('pr_m_inc', r[46] ? Number(r[46].toString().replace(/,/g, '')).toLocaleString('en-US') : '-');
+                
+                el('pr_p_prefix', r[47]); el('pr_p_fname', r[48]); el('pr_p_lname', r[49]); el('pr_p_rel', r[50]); el('pr_p_occ', r[51]); 
+                el('pr_p_inc', r[52] ? Number(r[52].toString().replace(/,/g, '')).toLocaleString('en-US') : '-');
+
+                check('pr_dhamma_chk', r[53] === 'ใช่');
+                el('pr_dhamma_name', r[54]);
+                el('pr_dhamma_year', r[55]);
+                
+                check('pr_edu_none', r[56] === 'ไม่มีวุฒิ');
+                check('pr_edu_prathom', r[56] === 'ประถมศึกษา');
+                check('pr_edu_m1', r[56] === 'มัธยมศึกษาตอนต้น');
+                el('pr_edu_year', r[57]);
+                el('pr_edu_sch', r[58]);
+                
+                el('pr_s_no', r[59]); el('pr_s_moo', r[60]); el('pr_s_soi', r[61]); el('pr_s_road', r[62]); el('pr_s_prov', r[63]); el('pr_s_dist', r[64]); el('pr_s_sub', r[65]);
+
+                el('pr_learning_center', r[66]); 
+                
+                var docs = r[67] || "";
+                check('pr_doc_1', docs.indexOf('ใบสมัครขึ้นทะเบียนผู้เรียน') !== -1);
+                check('pr_doc_2', docs.indexOf('รูปถ่าย 1 นิ้ว จำนวน 2 รูป') !== -1);
+                check('pr_doc_3', docs.indexOf('สำเนาทะเบียนบ้าน พร้อมฉบับจริง') !== -1);
+                check('pr_doc_4', docs.indexOf('สำเนาบัตรประชาชน พร้อมฉบับจริง') !== -1);
+                check('pr_doc_5', docs.indexOf('ด้านหน้า') !== -1);
+                check('pr_doc_6', docs.indexOf('บิดา') !== -1);
+                check('pr_doc_7', docs.indexOf('เปลี่ยนชื่อ') !== -1);
+                check('pr_doc_8', docs.indexOf('ด้านหลัง') !== -1);
+                
+                el('pr_missing_date', r[73]);
+                var mdocs = r[74] || "";
+                check('pr_mdoc_2', mdocs.indexOf('สำเนาทะเบียนบ้าน พร้อมฉบับจริง') !== -1);
+                check('pr_mdoc_3', mdocs.indexOf('สำเนาบัตรประชาชน พร้อมฉบับจริง') !== -1);
+                check('pr_mdoc_4', mdocs.indexOf('ด้านหน้า') !== -1);
+                check('pr_mdoc_5', mdocs.indexOf('บิดา') !== -1);
+                check('pr_mdoc_6', mdocs.indexOf('อื่นๆ') !== -1);
+                el('pr_mdoc_other', r[75]);
+                
+                el('pr_sig_name', (r[5] || '') + (r[6] || '') + ' ' + (r[7] || ''));
+                
+                var regDateRaw = r[1] || '';
+                var finalRegDate = '';
+                if(regDateRaw) {
+                    try {
+                        var parts = regDateRaw.split(',');
+                        var datePart = parts[0];
+                        var dParts = datePart.split('/');
+                        if(dParts.length === 3) {
+                            var thMonths = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+                            var d = parseInt(dParts[0], 10);
+                            var m = parseInt(dParts[1], 10) - 1;
+                            var y = parseInt(dParts[2], 10);
+                            if(y < 2500) y += 543;
+                            finalRegDate = d + ' ' + thMonths[m] + ' ' + y;
+                        } else { finalRegDate = regDateRaw; }
+                    } catch(e) { finalRegDate = regDateRaw; }
+                }
+                el('pr_reg_date', finalRegDate);
+                el('pr_reg_date2', finalRegDate); 
+
+                var photoBox = document.getElementById('pr_photo_box');
+                if (photoBox) {
+                    var rawImgUrl = r[68] || ''; 
+                    var finalImgUrl = getThumbnailUrl(rawImgUrl);
+                    if (finalImgUrl !== '') {
+                        photoBox.innerHTML = '<img src="' + finalImgUrl + '" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display=\'none\'; this.parentElement.innerHTML=\'รูปถ่าย<br>1 นิ้ว\';">';
+                        photoBox.style.border = 'none';
+                    } else {
+                        photoBox.innerHTML = 'รูปถ่าย<br>1 นิ้ว';
+                        photoBox.style.border = '1px solid #000';
+                    }
+                }
+
+                var appSigImg = document.getElementById('pr_app_sig_img');
+                var regSigImg = document.getElementById('pr_reg_sig_img');
+                
+                var appSigUrl = r[71] || '';
+                if(appSigUrl) {
+                    appSigImg.src = getThumbnailUrl(appSigUrl);
+                    appSigImg.style.display = 'block';
+                } else {
+                    appSigImg.style.display = 'none';
+                }
+                
+                var regSigUrl = r[72] || '';
+                if(regSigUrl) {
+                    regSigImg.src = getThumbnailUrl(regSigUrl);
+                    regSigImg.style.display = 'block';
+                } else {
+                    regSigImg.style.display = 'none';
+                }
+                
+                el('pr_registrar_name', r[70] || '...........................................');
+
+                document.getElementById('dashboardTab').classList.add('hidden');
+                document.getElementById('printArea').classList.remove('hidden');
+            } catch(e){}
+        }
+
+        function closePrintView() {
+            try {
+                document.getElementById('printArea').classList.add('hidden');
+                document.getElementById('dashboardTab').classList.remove('hidden');
+            } catch(e){}
+        }
+
+        function initApp() {
+            try { updateClock(); } catch(e){}
+            fetchData();
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
